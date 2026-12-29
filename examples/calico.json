@@ -1,0 +1,21 @@
+{
+  "name": "Helmet",
+  "ears": "tufted",
+  "tail": "long",
+  "build": "round",
+  "fur": "#FFF9EE",
+  "chest": "#FFFCF7",
+  "eyes": "#C1BD65",
+  "nose": "#E48686",
+  "muzzle": "short",
+  "marks": [
+    {"spot": "leftEar", "color": "#483230"},
+    {"spot": "rightEar", "color": "#DC8B44"},
+    {"spot": "leftCrown", "color": "#5A4036"},
+    {"spot": "rightCrown", "color": "#E69448"},
+    {"spot": "forehead", "color": "#352C2B"},
+    {"spot": "back", "color": "#483230"},
+    {"spot": "rump", "color": "#D7863D"},
+    {"spot": "tailTip", "color": "#483230"}
+  ]
+}

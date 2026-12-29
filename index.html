@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Deskling</title>
+<link rel="stylesheet" href="studio.css">
+<script src="boot.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="bean" viewBox="0 0 40 40"><path d="M6 27Q2 19 9 10Q15 2 25 5Q36 9 36 23Q36 35 24 35H15Q8 35 6 27" fill="#ffce65" stroke-width="2.5"/><path d="M14 18v3m12-3v3m-9 3q3 4 6 0" stroke-width="3"/></symbol>
+ <symbol id="spark" viewBox="0 0 24 24"><path d="M10 4Q10 13 2 13Q10 13 10 22Q10 13 18 13Q10 13 10 4ZM19 2v6m-3-3h6"/></symbol>
+ <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 4 13C-2 6 7 0 12 7C17 0 26 6 20 13Z"/></symbol>
+ <symbol id="turn" viewBox="0 0 24 24"><path d="M7 9 3 5m4 4L3 13M3 9h12a6 6 0 0 1 0 12h-3" transform="translate(0 -1)"/></symbol>
+ <symbol id="moon" viewBox="0 0 24 24"><path d="M11 3a9 9 0 1 0 10 11A8 8 0 0 1 11 3Z"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 15q-1 0-1-2V6q0-3 3-3h7q2 0 2 1"/></symbol>
+ <symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M3 14v4q0 3 3 3h12q3 0 3-3v-4"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v2q0 3 3 3h12q3 0 3-3v-2"/></symbol>
+ <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M8 21h8m-4-4v4"/></symbol>
+</svg>
+<header><h1><svg aria-hidden="true"><use href="#bean"/></svg>Deskling</h1>
+ <button id="language" type="button">简体中文</button>
+</header>
+<main>
+ <section class="studio">
+  <div class="topbar">
+   <label class="picker"><span id="pet-name">Deskling</span><select id="character" aria-label="Switch pet"></select></label>
+   <button id="size" aria-pressed="false"><svg><use href="#monitor"/></svg><span data-label="size"></span></button>
+  </div>
+  <div id="space">
+   <div id="stage">
+    <canvas width="680" height="680"></canvas>
+    <i id="love" hidden>♥</i><i id="dream" hidden>z Z</i>
+   </div>
+   <div id="problem" role="alert" hidden></div>
+  </div>
+  <div class="views">
+   <button data-angle="live" data-label="live" aria-pressed="true"></button>
+   <button data-angle="0" data-label="front"></button>
+   <button data-angle="90" data-label="side"></button>
+   <button data-angle="180" data-label="back"></button>
+   <button data-angle="-90" data-label="other"></button>
+  </div>
+  <div class="actions">
+   <button id="petting"><svg><use href="#heart"/></svg><span data-label="pat"></span></button>
+   <button id="spin"><svg><use href="#turn"/></svg><span data-label="turn"></span></button>
+   <button id="sleep"><svg><use href="#moon"/></svg><span data-label="sleep"></span></button>
+  </div>
+ </section>
+ <section class="maker">
+  <div class="eyebrow"><svg><use href="#spark"/></svg><span data-label="diy"></span></div>
+  <h2 data-label="heading"></h2>
+  <ol>
+   <li><h3 data-label="photos"></h3><p data-label="photoHint"></p></li>
+   <li><h3 data-label="prompt"></h3><p data-label="promptHint"></p>
+    <button id="copyPrompt"><svg><use href="#copy"/></svg><span data-label="copy"></span></button>
+   </li>
+   <li><h3 data-label="try"></h3><p data-label="tryHint"></p>
+    <div class="imports"><button id="open" class="primary"><svg><use href="#upload"/></svg><span data-label="import"></span></button>
+    <button id="save" hidden><svg><use href="#download"/></svg><span data-label="save"></span></button></div>
+   </li>
+  </ol>
+  <button class="sample" id="example" data-label="example"></button>
+ </section>
+</main>
+<footer><span data-label="hint"></span><span data-label="offline"></span></footer>
+<dialog id="editor" aria-labelledby="dialogTitle">
+ <div class="topbar"><h2 id="dialogTitle"></h2><button id="cancel" aria-label="Close">×</button></div>
+ <p id="instructions"></p>
+ <textarea id="json" aria-labelledby="dialogTitle" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="{ … }"></textarea>
+ <p id="error" role="alert" hidden></p>
+ <div class="imports">
+  <button id="browse" data-label="browse"></button>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+  <button id="apply" class="primary" data-label="apply"></button>
+ </div>
+</dialog>
+<div id="message" role="status" hidden></div>
+<script src="renderer.js"></script>
+<script src="kit.js"></script>
+<script src="profile.js"></script>
+<script src="pet.js"></script>
+<script src="play.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

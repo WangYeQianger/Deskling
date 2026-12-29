@@ -1,0 +1,34 @@
+# Local builds, editor settings and runtime output
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+.env*
+.vscode/
+.idea/
+# Personal source photos and generated profiles stay out of the repository.
+photos/
+references/
+private/
+*.json
+!package.json
+!package-lock.json
+!examples/miso.json
+!examples/toast.json
+*.js.bak
+*.jpeg
+*.jpg
+*.heic
+*.avif
+*.webp
+*.png
+*.gif
+*.mov
+*.mp4
+!docs/media/*.png
+!docs/media/*.gif
+!examples/calico.json
+!examples/corgi.json
+!examples/lop.json

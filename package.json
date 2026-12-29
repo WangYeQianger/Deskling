@@ -1,0 +1,17 @@
+{
+  "name": "deskling",
+  "productName": "Deskling",
+  "version": "0.1.0",
+  "description": "A tiny 3D desktop companion you can customize with your own AI.",
+  "license": "MIT",
+  "private": true,
+  "main": "desktop.cjs",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "start": "electron .",
+    "test:desktop": "electron scripts/smoke.cjs",
+    "sync": "node scripts/sync.cjs",
+    "test": "node scripts/sync.cjs --check && node --test"
+  },
+  "devDependencies": { "electron": "45.8.2" }
+}

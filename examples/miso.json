@@ -1,0 +1,18 @@
+{
+  "name": "Miso",
+  "ears": "pointed",
+  "tail": "curled",
+  "build": "round",
+  "fur": "#FFF1D8",
+  "chest": "#FFFDF5",
+  "eyes": "#4B8978",
+  "nose": "#AF615B",
+  "muzzle": "short",
+  "marks": [
+    { "spot": "leftEar", "color": "#E88F46" },
+    { "spot": "leftEye", "color": "#E88F46" },
+    { "spot": "rightEar", "color": "#51434C" },
+    { "spot": "back", "color": "#E88F46" },
+    { "spot": "tailTip", "color": "#51434C" }
+  ]
+}

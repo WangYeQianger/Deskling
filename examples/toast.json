@@ -1,0 +1,19 @@
+{
+  "name": "Toast",
+  "ears": "floppy",
+  "tail": "long",
+  "build": "plump",
+  "fur": "#D99153",
+  "chest": "#FFF0CB",
+  "eyes": "#955A36",
+  "nose": "#352628",
+  "muzzle": "long",
+  "marks": [
+    { "spot": "leftEar", "color": "#784130" },
+    { "spot": "rightEar", "color": "#784130" },
+    { "spot": "forehead", "color": "#FFF0CB" },
+    { "spot": "leftPaw", "color": "#FFF0CB" },
+    { "spot": "rightPaw", "color": "#FFF0CB" },
+    { "spot": "tailTip", "color": "#FFF0CB" }
+  ]
+}

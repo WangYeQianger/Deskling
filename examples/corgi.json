@@ -1,0 +1,16 @@
+{
+  "name": "Stanley",
+  "ears": "corgi",
+  "tail": "none",
+  "build": "round",
+  "fur": "#DD8A39",
+  "chest": "#FFF8E9",
+  "eyes": "#774126",
+  "nose": "#281D23",
+  "muzzle": "long",
+  "marks": [
+    {"spot": "forehead", "color": "#FFF8E9"},
+    {"spot": "leftPaw", "color": "#FFF8E9"},
+    {"spot": "rightPaw", "color": "#FFF8E9"}
+  ]
+}

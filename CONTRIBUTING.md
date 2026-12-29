@@ -1,0 +1,47 @@
+# Contributing to Deskling
+
+Issues and pull requests are welcome in English or Chinese. 中文反馈和贡献都欢迎。
+
+Trying a new pet? Start with the [photo guide](docs/photos.md) or [中文指南](docs/photos.zh-CN.md). Keep personal photos and exported profiles outside this repository. To share an example, use an animal or character you have permission to share and include only the minimum data needed to reproduce the result.
+
+## Local checks
+
+1. Open `index.html` directly and try both languages. No dev server is required.
+2. Use Node.js 22.12 or later. Run `npm test` for dependency-free checks of the data, documented examples, poses and simulated desktop controls.
+3. After changing any bundled example or the first prompt in either photo guide, run `npm run sync` to refresh `kit.js`. The file lets the browser open everything locally without fetching a file.
+4. For desktop changes run `npm ci` then `npm run test:desktop` on a machine with a graphical session. This starts a hidden Electron test window in a temporary profile. Menu selections, cursor positions and the file picker are simulated. The application code and WebGL renderer run in Electron.
+
+The optional [source checks example](docs/source-checks.yml.example) shows how to run the Node tests on Windows and macOS. This repository ships with local checks only. Desktop behavior still needs a graphical session.
+
+## Desktop checklist
+
+Use a fresh extracted copy and report the OS, CPU, Node version and display scaling.
+
+- [ ] `npm start` shows one transparent character near the lower right. The surrounding desktop is clickable.
+- [ ] Right-click to try Helmet, Stanley and Ink. Open the menu again after each switch. Sleep, wake and spin.
+- [ ] Import `examples/toast.json`. Reload, then quit and reopen. Check that Toast returns.
+- [ ] Try invalid JSON. The previous model remains usable. Cancel a file picker.
+- [ ] Drag across displays if available. Test a second monitor with a different scale and one to the left of the primary display.
+- [ ] Quit from the menu. No pet window should remain.
+
+### Windows 实机检查
+
+解压源码后在有 `package.json` 的目录打开命令提示符，确认已安装 Node.js 22.12 或更高版本。先运行 `npm ci`，完成后运行 `npm start`。首次启动需要联网。
+
+1. 看桌宠周围是否透明，旁边的桌面能否点击。依次右键切到三花猫、柯基和垂耳兔，每次切换后再试一次右键。
+2. 拖动、摸头、转圈、睡觉和唤醒。有多块屏幕时，试着拖过不同缩放比例的屏幕边界。
+3. 导入 `examples/toast.json`，退出再启动，确认它仍在。试一次取消导入。退出时确认没有遗留窗口。
+4. 若有问题，请在 Issues 里附上 Windows 版本、处理器、`node -v`、屏幕缩放比例和复现步骤。截图请遮住私人信息。
+
+## Project map
+
+| Files | Responsibility |
+| --- | --- |
+| `pet.js`, `AGENTS.md` | Editable default character and code contract |
+| `profile.js`, `examples/` | Strict profile validation and parametric models |
+| `index.html`, `studio.css`, `studio.js`, `boot.js` | Bilingual local preview and import/export |
+| `renderer.js`, `play.js` | WebGL geometry, materials, motion and interactions |
+| `desktop.cjs`, `preload.cjs` | Window, native menus, narrow message bridge |
+| `docs/`, `scripts/`, `tests/` | Guides, generated data tooling and checks |
+
+Keep changes focused. Include reproduction steps or screenshots using synthetic or public samples. Check `git diff --cached` for personal paths, photos, credentials and generated runtime files. Never make the JSON import path evaluate code.
