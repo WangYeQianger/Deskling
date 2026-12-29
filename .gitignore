@@ -29,6 +29,8 @@ private/
 *.mp4
 !docs/media/*.png
 !docs/media/*.gif
+!docs/media/showcase.webp
+!docs/media/thunderbolt.webp
 !examples/calico.json
 !examples/corgi.json
 !examples/lop.json

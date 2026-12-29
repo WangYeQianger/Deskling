@@ -1,18 +1,29 @@
 # Deskling
 
-[English](README.md) · [多图指南与提示词](docs/photos.zh-CN.md) · [实拍建模案例](docs/cases.md) · [编程 AI 建模说明](AGENTS.md)
+[English](README.md) · [下载源码](https://github.com/WangYeQianger/Deskling/archive/refs/heads/main.zip) · [Windows 启动](#windows) · [多图提示词](docs/photos.zh-CN.md) · [实拍案例](docs/cases.md) · [建模说明](AGENTS.md)
 
 **把几张宠物照片交给自己的 AI，做一只住在桌面上的 3D 小伙伴。** 单边眼圈、白爪子、打卷的尾巴，先选出缩到桌面大小也能一眼认出的特征。
 
-![三花猫 Helmet、柯基 Stanley 和垂耳兔 Ink 依次转身、趴下睡觉](docs/media/photo-pets.gif)
+![草地上，左边的大侦探皮卡丘招手，中间的小奶豆跳起来，右边的懒羊羊捧起脸](docs/media/showcase.webp)
 
-**三花猫 Helmet · 柯基 Stanley · 垂耳兔 Ink**　[对照九张实拍和三个模型](docs/cases.md)，或直接查看 [JSON 配置](examples)。这三只都用了提示词里的造型选项，你的 AI 也可以用同一套选项做自己的版本。
+**小奶豆**是开源版的默认桌宠。两侧的皮卡丘、懒羊羊和下方特效来自定制版本，仅作演示。下载的源码里没有这两个角色的模型或放电功能。
+
+<details>
+<summary>展开看皮卡丘的「十万伏特」和屏幕裂纹效果（含闪光）</summary>
+
+![皮卡丘从两颊蓄电，闪电击中画面右侧，裂纹扩散后逐渐消失](docs/media/thunderbolt.webp)
+
+</details>
 
 ## 先玩一下
 
-1. 在 GitHub 上点 **Code → Download ZIP**。完整解压，用支持 WebGL 2 的浏览器打开本地的 **`index.html`**。网页预览无需安装依赖或填写 API 密钥。
+1. [下载 ZIP](https://github.com/WangYeQianger/Deskling/archive/refs/heads/main.zip) 并完整解压。用支持 WebGL 2 的浏览器打开 **`index.html`**，无需安装依赖或填写 API 密钥。想让桌宠悬浮在其他窗口上方，请看[桌面版启动步骤](#放到桌面上)。
 2. 默认是小奶豆，点左上角的名字可以切换到 Helmet、Stanley、Ink 或 Miso。试试扫过额头、按住拖动、转圈、睡觉。点「桌面尺寸」可以看 200 × 200 下的效果。
 3. 想看看垂耳狗就点「先试试垂耳小狗 Toast」，也可以从 [examples](examples) 导入示例。选「互动」时，眼睛会跟着鼠标看。选固定视角时，脸会保持朝向，方便比对照片。
+
+![三花猫 Helmet、柯基 Stanley 和垂耳兔 Ink 依次转身、趴下睡觉](docs/media/photo-pets.gif)
+
+**三花猫 Helmet · 柯基 Stanley · 垂耳兔 Ink** 都能直接切换。[对照九张实拍和三个模型](docs/cases.md)，或查看可修改的 [JSON 配置](examples)。
 
 ## 换成自己的宠物
 
@@ -30,14 +41,28 @@
 
 ## 放到桌面上
 
-桌面入口用 Electron，面向 macOS 和 Windows。先安装带 npm 的 Node.js 22.12 或更高版本，打开解压后能看到 `package.json` 的目录，在该目录的终端执行以下命令。首次安装和启动需要联网下载依赖与运行时。
+### macOS
+
+安装带 npm 的 [Node.js](https://nodejs.org/zh-cn/download) 22.12 或更高版本，在含有 `package.json` 的目录打开终端，执行下方[启动命令](#启动命令)。
+
+### Windows
+
+当前提供源码，暂时没有独立的 `.exe` 安装包。只想在浏览器里试一下，可以跳过以下步骤。
+
+1. 安装 [Node.js LTS](https://nodejs.org/zh-cn/download) 的 Windows 安装程序（`.msi`，版本至少 22.12，保留 npm）。
+2. 在文件资源管理器里打开解压后的 `Deskling-main`，确认能看到 `package.json`。点击地址栏，输入 `cmd` 并按回车。
+3. 在命令提示符中依次运行下面两条命令，等第一条完成后再运行第二条。
+
+### 启动命令
 
 ```sh
 npm ci
 npm start
 ```
 
-右键点桌宠，选「导入 JSON…」，选择刚才导出的 `my-pet.json`。网页与桌面各自保存选择。右键还可以切换形象、转圈、睡觉、重新加载或退出。桌宠有焦点时，按 Esc 也能退出。
+第一次安装和启动需要联网。首次运行 `npm start` 时，Electron 会下载运行时。请保留终端窗口，等待桌宠出现在主屏幕右下角。以后在同一目录运行 `npm start` 即可。
+
+右键点桌宠，选「导入 JSON…」，选择刚才导出的 `my-pet.json`。网页与桌面各自保存选择。**桌面版再导入时会替换上一个自定义形象，请保留原始 JSON 文件。** 右键还可以切换形象、转圈、睡觉、重新加载或退出。桌宠有焦点时，按 Esc 也能退出。
 
 Mac 已在 Apple 芯片设备上用隐藏的 Electron 窗口做过集成测试。可用 `npm test` 在本地跑逻辑测试。Windows 的显示、菜单和拖动还需要按[实机检查清单](CONTRIBUTING.md#desktop-checklist)验证。
 
@@ -46,5 +71,6 @@ Mac 已在 Apple 芯片设备上用隐藏的 Electron 窗口做过集成测试�
 - JSON 模板提供有限的体型、耳形、尾巴和花纹位置，适合做 Q 版桌宠。成品相似度取决于照片和 AI。需要细致还原时，可以改用编程方式。
 - Deskling 本地运行，不接收照片，不连接 AI 服务。发给 AI 的照片由你选择的服务处理，请先裁掉地址、脸和铭牌上的联系方式。
 - 导入的 JSON 只包含数据，最大 16 KiB。格式报错时把原文和报错发给 AI 修正。`pet.js` 会运行代码，请只使用经过检查、可信的内容。
+- 代码采用 MIT 许可。两段定制演示中的第三方角色形象不在该许可范围内。
 
 [更多桌宠动图](docs/media/deskling.gif) · [参与开发](CONTRIBUTING.md) · [更新记录](CHANGELOG.md) · [MIT 许可证](LICENSE)
