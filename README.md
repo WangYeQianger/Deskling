@@ -1,8 +1,12 @@
 # Deskling
 
-[简体中文](README.zh-CN.md) · [Download source](https://github.com/WangYeQianger/Deskling/archive/refs/heads/main.zip) · [Windows setup](#windows) · [Photo guide](docs/photos.md) · [Photo cases](docs/cases.md) · [Modeling API](AGENTS.md)
+[简体中文](README.zh-CN.md) · [Windows portable](https://github.com/WangYeQianger/Deskling/releases/tag/v0.1.1-beta.1) · [macOS](#macos) · [AI quick start](docs/start.md#english) · [Photo guide](docs/photos.md) · [Photo cases](docs/cases.md)
 
 **Turn a few photos of your pet into a tiny 3D desktop companion with your own AI.** A lopsided eye patch, a white paw, a curled tail. Choose the details you want to recognize even at 200 pixels.
+
+Share this repository link with your assistant to get started. For a guided walkthrough, send this message.
+
+> https://github.com/WangYeQianger/Deskling Read AGENTS.md and docs/start.md. Help me launch Deskling on my computer and switch pets. When I send photos or a description, help me make my own pet.
 
 ![Detective Pikachu waves on the left, Milk Bean hops in the middle and Lazy Goat cups his cheeks on the right](docs/media/showcase.webp)
 
@@ -17,7 +21,7 @@
 
 ## Try it in a browser
 
-1. [Download the ZIP](https://github.com/WangYeQianger/Deskling/archive/refs/heads/main.zip) and extract it. Open **`index.html`** locally in a browser with WebGL 2. No install or API key needed. For a pet that floats above your other windows, follow the [desktop steps](#run-on-your-desktop).
+1. On Windows, you can go straight to the [portable app](#windows). To preview in a browser on either platform, [download the source ZIP](https://github.com/WangYeQianger/Deskling/archive/refs/heads/main.zip) and extract it. Open **`index.html`** locally in a browser with WebGL 2. No install or API key needed.
 2. Click Milk Bean’s name in the top left to switch to Helmet, Stanley, Ink or Miso. Stroke the forehead, drag, spin, or put your pet to sleep. Click **Desktop size** to see how the details read at 200 × 200.
 3. Select **Try Toast** for a floppy-eared puppy, or choose **Import JSON** to try a profile from [examples](examples). The pet follows the pointer in Live mode. The other views hold still for comparisons.
 
@@ -41,19 +45,17 @@ Paste the reply into **Import JSON** and choose **Use this pet**. Check the fron
 
 ## Run on your desktop
 
-### macOS
-
-Install [Node.js](https://nodejs.org/en/download) 22.12+ with npm. Open a terminal in the extracted folder containing `package.json` and run the [launch commands](#launch-commands).
-
 ### Windows
 
-This source release has no standalone `.exe` installer. Skip setup if you only want the browser preview.
+1. Download the [Intel / AMD x64 ZIP](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.1-beta.1/Deskling-0.1.1-beta.1-windows-x64.zip) or the [ARM64 ZIP](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.1-beta.1/Deskling-0.1.1-beta.1-windows-arm64.zip). Check **Settings → System → About → System type** if unsure. [Release and checksums](docs/start.md#windows)
+2. Right-click the ZIP, choose **Extract All**, open the `Deskling` folder and double-click **`Deskling.exe`**. Keep the entire folder together. No Node.js installation is needed.
+3. Look for Milk Bean near the bottom right of your screen. Right-click to switch pets. To customize your pet, open **`resources/app/index.html`** in a browser.
 
-1. Download the [Node.js LTS Windows installer](https://nodejs.org/en/download) (`.msi`, version 22.12 or later). Keep npm selected.
-2. In File Explorer, open the extracted `Deskling-main` folder containing `package.json`. Type `cmd` in the address bar and press Enter.
-3. Run the commands below in Command Prompt. Wait for the first one to finish before entering the second.
+This preview awaits native Windows testing and has no Deskling publisher signature. If Windows blocks startup, keep protections enabled and try the browser preview. Settings and the custom profile are stored in `%APPDATA%\Deskling-Community`.
 
-### Launch commands
+### macOS
+
+Run from source on macOS or for development on Windows. [Download the source ZIP](https://github.com/WangYeQianger/Deskling/archive/refs/heads/main.zip), extract it and install [Node.js LTS](https://nodejs.org/en/download) 22.12+ with npm. Open a terminal in the folder containing `package.json` and run each command in order.
 
 ```sh
 npm ci
@@ -61,6 +63,8 @@ npm start
 ```
 
 Stay online during setup. The first `npm start` downloads the Electron runtime. Leave the terminal open and look for your pet near the bottom right of the primary screen. For later launches, run just `npm start` in the same folder.
+
+### Desktop controls on both platforms
 
 Right-click your pet and choose **Import JSON…** to load `my-pet.json`. The desktop app and browser have separate local storage. **Each desktop import replaces the previous custom pet. Keep the original JSON file.** Use the same menu to switch, spin, sleep, reload after editing code, or quit. Press Escape while the desktop pet is focused to exit.
 

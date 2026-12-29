@@ -13,25 +13,37 @@ Trying a new pet? Start with the [photo guide](docs/photos.md) or [中文指南]
 
 The optional [source checks example](docs/source-checks.yml.example) shows how to run the Node tests on Windows and macOS. This repository ships with local checks only. Desktop behavior still needs a graphical session.
 
+## Build the Windows ZIPs
+
+The [portable builder](scripts/portable.py) needs Python 3.9+ and the project’s Node.js toolchain. Users of the finished ZIP need neither. From the repository root run these commands in order.
+
+```sh
+npm ci --ignore-scripts
+npm test
+python3 scripts/portable.py
+```
+
+Use `py -3` instead of `python3` if using the Windows Python launcher. The builder verifies both Windows runtimes against the installed Electron checksum manifest, includes only the listed app files and licenses, then writes two ZIPs and `SHA256SUMS.txt` into `dist/`. To use downloaded Electron archives offline, pass `--runtime-dir PATH`. Keep the launcher's matching `Deskling_wer.dll` and the rest of each directory intact.
+
 ## Desktop checklist
 
-Use a fresh extracted copy and report the OS, CPU, Node version and display scaling.
+Use a fresh extracted copy and report the OS, CPU, ZIP filename or source version, and display scaling.
 
-- [ ] `npm start` shows one transparent character near the lower right. The surrounding desktop is clickable.
+- [ ] On Windows, extract the appropriate [portable ZIP](docs/start.md#windows) and double-click `Deskling.exe` with the network disconnected. For a source build, run `npm ci` and `npm start` online. Look for one transparent character near the lower right and check clicks around the edges.
 - [ ] Right-click to try Helmet, Stanley and Ink. Open the menu again after each switch. Sleep, wake and spin.
-- [ ] Import `examples/toast.json`. Reload, then quit and reopen. Check that Toast returns.
+- [ ] Import `examples/toast.json` (under `resources/app/` in the ZIP). Reload, then quit and reopen. Check that Toast returns. Keep a copy of your current custom JSON before replacing it.
 - [ ] Try invalid JSON. The previous model remains usable. Cancel a file picker.
 - [ ] Drag across displays if available. Test a second monitor with a different scale and one to the left of the primary display.
 - [ ] Quit from the menu. No pet window should remain.
 
 ### Windows 实机检查
 
-解压源码后在有 `package.json` 的目录打开命令提示符，确认已安装 Node.js 22.12 或更高版本。先运行 `npm ci`，完成后运行 `npm start`。首次启动需要联网。
+下载对应处理器的[免安装 ZIP](docs/start.md#windows)，全部解压后，在断网状态下双击 `Deskling.exe`。无需安装 Node.js。
 
 1. 看桌宠周围是否透明，旁边的桌面能否点击。依次右键切到三花猫、柯基和垂耳兔，每次切换后再试一次右键。
 2. 拖动、摸头、转圈、睡觉和唤醒。有多块屏幕时，试着拖过不同缩放比例的屏幕边界。
-3. 导入 `examples/toast.json`，退出再启动，确认它仍在。试一次取消导入。退出时确认没有遗留窗口。
-4. 若有问题，请在 Issues 里附上 Windows 版本、处理器、`node -v`、屏幕缩放比例和复现步骤。截图请遮住私人信息。
+3. 留好原来的自定义 JSON，再导入 `resources/app/examples/toast.json`，退出再启动，确认它仍在。试一次取消导入。退出时确认没有遗留窗口。
+4. 若有问题，请在 Issues 里附上 Windows 版本、处理器、下载包文件名、屏幕缩放比例和复现步骤。截图请遮住私人信息。
 
 ## Project map
 

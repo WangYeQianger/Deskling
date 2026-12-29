@@ -24,7 +24,7 @@ test('both copyable prompts and the worked examples contain importable profiles'
 })
 
 test('local documentation links and all file preview scripts resolve', () => {
-  for (const file of [...docs,'docs/cases.md']) {
+  for (const file of [...docs,'docs/cases.md','docs/start.md','CHANGELOG.md']) {
     for (const [,href] of read(file).matchAll(/\]\(([^)]+)\)/g)) {
       const target = href.split('#')[0]
       if (!target || target.startsWith('https://')) continue
@@ -34,6 +34,22 @@ test('local documentation links and all file preview scripts resolve', () => {
   for (const [,file] of read('index.html').matchAll(/<script src="([^"]+)"/g)) {
     new vm.Script(read(file), {filename:file})
   }
+})
+
+test('both guides and the AI entry point link to matching Windows preview assets', () => {
+  const {version} = JSON.parse(read('package.json'))
+  const base = 'https://github.com/WangYeQianger/Deskling/releases/download/v'+version+'/'
+  for (const doc of ['README.md','README.zh-CN.md','docs/start.md']) {
+    const guide = read(doc)
+    for (const arch of ['x64','arm64']) {
+      const asset = base+'Deskling-'+version+'-windows-'+arch+'.zip'
+      assert.ok(guide.includes('('+asset+')'), doc+' missing '+asset)
+    }
+    for (const entry of ['Deskling.exe','resources/app/index.html','npm ci','npm start']) {
+      assert.ok(guide.includes(entry),doc+' missing '+entry)
+    }
+  }
+  assert.ok(read('docs/start.md').includes('('+base+'SHA256SUMS.txt)'))
 })
 
 test('default code model loads and produces finite shapes while asleep or held', () => {

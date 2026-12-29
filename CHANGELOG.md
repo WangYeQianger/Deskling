@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.1.1-beta.1 · Windows portable preview
+
+- Extract and run `Deskling.exe` on Windows x64 or ARM64. The portable folder includes a browser studio, five example profiles, a bilingual quick guide and the Electron runtime.
+- [Start from a repository link](docs/start.md) with a chat assistant or an assistant that can operate your computer. Includes the macOS source path and photo-guided customization.
+- Windows native display, menus and dragging still need [hands-on testing](CONTRIBUTING.md#desktop-checklist).
+
 ## 0.1.0 · Initial source release
 
 - Local bilingual WebGL 2 studio with four fixed views and a desktop-size preview.

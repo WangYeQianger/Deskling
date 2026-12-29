@@ -5,7 +5,7 @@ about: Reproduce a rendering, profile or desktop issue / 复现显示、导入�
 
 ### Setup / 运行环境
 
-OS, CPU, browser or Electron, Node version, display scale / 系统、芯片、浏览器或 Electron、Node 版本、缩放比例
+OS, CPU, display scale, ZIP filename or source version, browser if applicable / 系统、处理器、屏幕缩放比例、压缩包文件名或源码版本，使用浏览器时请注明浏览器
 
 ### Reproduction / 复现步骤
 

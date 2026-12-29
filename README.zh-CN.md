@@ -1,8 +1,12 @@
 # Deskling
 
-[English](README.md) · [下载源码](https://github.com/WangYeQianger/Deskling/archive/refs/heads/main.zip) · [Windows 启动](#windows) · [多图提示词](docs/photos.zh-CN.md) · [实拍案例](docs/cases.md) · [建模说明](AGENTS.md)
+[English](README.md) · [Windows 免安装版](https://github.com/WangYeQianger/Deskling/releases/tag/v0.1.1-beta.1) · [macOS](#macos) · [交给 AI](docs/start.md#中文) · [多图提示词](docs/photos.zh-CN.md) · [实拍案例](docs/cases.md)
 
 **把几张宠物照片交给自己的 AI，做一只住在桌面上的 3D 小伙伴。** 单边眼圈、白爪子、打卷的尾巴，先选出缩到桌面大小也能一眼认出的特征。
+
+把这个仓库的链接发给 AI，就可以从小奶豆开始。想让它带你操作，复制下面这句话。
+
+> https://github.com/WangYeQianger/Deskling 请先读 AGENTS.md 和 docs/start.md，按我的电脑系统带我打开桌宠，试试切换形象。等我发照片或描述后，再帮我做自己的宠物。
 
 ![草地上，左边的大侦探皮卡丘招手，中间的小奶豆跳起来，右边的懒羊羊捧起脸](docs/media/showcase.webp)
 
@@ -17,7 +21,7 @@
 
 ## 先玩一下
 
-1. [下载 ZIP](https://github.com/WangYeQianger/Deskling/archive/refs/heads/main.zip) 并完整解压。用支持 WebGL 2 的浏览器打开 **`index.html`**，无需安装依赖或填写 API 密钥。想让桌宠悬浮在其他窗口上方，请看[桌面版启动步骤](#放到桌面上)。
+1. Windows 用户想让桌宠直接住在桌面上，可以[下载免安装包](#windows)。想先在浏览器里体验，Mac 和 Windows 都可以[下载源码 ZIP](https://github.com/WangYeQianger/Deskling/archive/refs/heads/main.zip) 并完整解压，用支持 WebGL 2 的浏览器打开 **`index.html`**。无需安装依赖或填写 API 密钥。
 2. 默认是小奶豆，点左上角的名字可以切换到 Helmet、Stanley、Ink 或 Miso。试试扫过额头、按住拖动、转圈、睡觉。点「桌面尺寸」可以看 200 × 200 下的效果。
 3. 想看看垂耳狗就点「先试试垂耳小狗 Toast」，也可以从 [examples](examples) 导入示例。选「互动」时，眼睛会跟着鼠标看。选固定视角时，脸会保持朝向，方便比对照片。
 
@@ -41,19 +45,17 @@
 
 ## 放到桌面上
 
-### macOS
-
-安装带 npm 的 [Node.js](https://nodejs.org/zh-cn/download) 22.12 或更高版本，在含有 `package.json` 的目录打开终端，执行下方[启动命令](#启动命令)。
-
 ### Windows
 
-当前提供源码，暂时没有独立的 `.exe` 安装包。只想在浏览器里试一下，可以跳过以下步骤。
+1. 下载 [Intel / AMD x64 免安装包](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.1-beta.1/Deskling-0.1.1-beta.1-windows-x64.zip) 或 [ARM64 免安装包](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.1-beta.1/Deskling-0.1.1-beta.1-windows-arm64.zip)。在「设置 → 系统 → 关于」查看系统类型。[版本说明与校验值](docs/start.md#windows)
+2. 右键 ZIP，选「全部解压」，进入 `Deskling` 文件夹，双击 **`Deskling.exe`**。请保留整个文件夹，无需安装 Node.js。
+3. 小奶豆会出现在主屏幕右下角。右键可切换形象。想用自己的照片做造型，用浏览器打开包内 **`resources/app/index.html`** 即可。
 
-1. 安装 [Node.js LTS](https://nodejs.org/zh-cn/download) 的 Windows 安装程序（`.msi`，版本至少 22.12，保留 npm）。
-2. 在文件资源管理器里打开解压后的 `Deskling-main`，确认能看到 `package.json`。点击地址栏，输入 `cmd` 并按回车。
-3. 在命令提示符中依次运行下面两条命令，等第一条完成后再运行第二条。
+这是待实机验证的测试版，未使用 Deskling 发布者证书签名。若 Windows 阻止启动，请保留安全设置，先用浏览器体验。偏好和自定义形象保存在 `%APPDATA%\Deskling-Community`。
 
-### 启动命令
+### macOS
+
+Mac 桌面版从源码启动，Windows 开发者也可以用这条路径。[下载源码 ZIP](https://github.com/WangYeQianger/Deskling/archive/refs/heads/main.zip) 并完整解压，安装带 npm 的 [Node.js LTS](https://nodejs.org/zh-cn/download) 22.12 或更高版本。在含有 `package.json` 的目录打开终端，逐行运行以下命令。
 
 ```sh
 npm ci
@@ -61,6 +63,8 @@ npm start
 ```
 
 第一次安装和启动需要联网。首次运行 `npm start` 时，Electron 会下载运行时。请保留终端窗口，等待桌宠出现在主屏幕右下角。以后在同一目录运行 `npm start` 即可。
+
+### 两个平台通用操作
 
 右键点桌宠，选「导入 JSON…」，选择刚才导出的 `my-pet.json`。网页与桌面各自保存选择。**桌面版再导入时会替换上一个自定义形象，请保留原始 JSON 文件。** 右键还可以切换形象、转圈、睡觉、重新加载或退出。桌宠有焦点时，按 Esc 也能退出。
 

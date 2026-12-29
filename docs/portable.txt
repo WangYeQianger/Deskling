@@ -1,0 +1,26 @@
+Deskling · Windows 免安装版 / Windows portable
+
+1. 右键点击 ZIP，选择“全部解压”。保留整个文件夹，双击 Deskling.exe。
+2. 看主屏幕右下角。拖动小奶豆，右键切换形象、转圈、睡觉或退出。
+3. 用浏览器打开 resources\app\index.html 进入本地造型工坊。
+   点“复制提示词”，和 3–6 张照片或文字描述一起发给自己的 AI。
+   把回复粘贴到“导入 JSON”，预览后导出 my-pet.json。
+4. 在桌宠上右键，选“导入 JSON…”打开该文件。请保留原件，下一次导入会替换当前自定义形象。
+
+不需要安装 Node.js。偏好和自定义形象保存在当前用户的 %APPDATA%\Deskling-Community 目录。
+若系统阻止启动，请保留安全设置，先试浏览器预览。反馈问题时请注明 Windows 版本、处理器和显示缩放比例。
+
+1. Extract all files from the ZIP. Keep the entire folder together and double-click Deskling.exe.
+2. Look near the bottom right of your main screen. Drag Milk Bean or right-click to switch pets, spin, sleep or quit.
+3. Open resources\app\index.html in your browser to use the local studio.
+   Copy the prompt and send it to your AI with 3–6 photos or a description.
+   Paste the reply into Import JSON, preview your pet and export my-pet.json.
+4. Right-click your desktop pet and choose Import JSON… to open the file.
+   Keep your JSON files. A new import replaces the previous custom pet.
+
+No Node.js installation required. Settings and the current profile are stored in %APPDATA%\Deskling-Community.
+If Windows blocks startup, keep system protections on and try the browser preview.
+When reporting an issue, include your Windows version, CPU and display scaling.
+
+https://github.com/WangYeQianger/Deskling
+https://github.com/WangYeQianger/Deskling/issues
