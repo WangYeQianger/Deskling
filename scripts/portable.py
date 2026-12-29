@@ -33,8 +33,8 @@ def digest(path):
     return sha.hexdigest()
 
 
-def runtime(arch, cache):
-    filename = f"electron-v{ELECTRON}-win32-{arch}.zip"
+def runtime(arch, cache, platform="win32"):
+    filename = f"electron-v{ELECTRON}-{platform}-{arch}.zip"
     manifest = ROOT / "node_modules/electron/checksums.json"
     if not manifest.is_file():
         raise SystemExit("Run npm ci first to install the pinned Electron checksums.")
@@ -53,6 +53,17 @@ def runtime(arch, cache):
     if digest(target) != expected:
         raise SystemExit(f"Invalid cached runtime: {target}")
     return target
+
+
+def app_payload():
+    """Share the same allowlisted app and minimal manifest across platforms."""
+    for name in FILES:
+        source = ROOT / name
+        if source.resolve() != source or not source.is_file():
+            raise SystemExit(f"Invalid application file: {name}")
+        yield name, source.read_bytes()
+    metadata = {key: PKG[key] for key in ("name", "productName", "version", "main", "license")}
+    yield "package.json", (json.dumps(metadata, indent=2) + "\n").encode("utf-8")
 
 
 def build(arch, cache, output):
@@ -77,13 +88,8 @@ def build(arch, cache, output):
             with src.open(item) as incoming, out.open(entry(RENAME.get(name, name)), "w") as outgoing:
                 shutil.copyfileobj(incoming, outgoing, length=1024 * 1024)
 
-        for name in FILES:
-            source = ROOT / name
-            if source.resolve() != source or not source.is_file():
-                raise SystemExit(f"Invalid application file: {name}")
-            out.writestr(entry("resources/app/" + name), source.read_bytes())
-        metadata = {key: PKG[key] for key in ("name", "productName", "version", "main", "license")}
-        out.writestr(entry("resources/app/package.json"), json.dumps(metadata, indent=2) + "\n")
+        for name, contents in app_payload():
+            out.writestr(entry("resources/app/" + name), contents)
         guide = (ROOT / "docs/portable.txt").read_text(encoding="utf-8")
         out.writestr(entry("START-HERE.txt"), guide.replace("\n", "\r\n").encode("utf-8-sig"))
     return destination

@@ -1,5 +1,6 @@
 # Local builds, editor settings and runtime output
 node_modules/
+__pycache__/
 dist/
 coverage/
 *.log

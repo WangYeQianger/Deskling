@@ -1,6 +1,6 @@
 # Deskling
 
-[简体中文](README.zh-CN.md) · [Windows portable](https://github.com/WangYeQianger/Deskling/releases/tag/v0.1.1-beta.1) · [macOS](#macos) · [AI quick start](docs/start.md#english) · [Photo guide](docs/photos.md) · [Photo cases](docs/cases.md)
+[简体中文](README.zh-CN.md) · [Windows portable](#windows) · [Mac portable](#macos) · [AI quick start](docs/start.md#english) · [Photo guide](docs/photos.md) · [Photo cases](docs/cases.md)
 
 **Turn a few photos of your pet into a tiny 3D desktop companion with your own AI.** A lopsided eye patch, a white paw, a curled tail. Choose the details you want to recognize even at 200 pixels.
 
@@ -21,7 +21,7 @@ Share this repository link with your assistant to get started. For a guided walk
 
 ## Try it in a browser
 
-1. On Windows, you can go straight to the [portable app](#windows). To preview in a browser on either platform, [download the source ZIP](https://github.com/WangYeQianger/Deskling/archive/refs/heads/main.zip) and extract it. Open **`index.html`** locally in a browser with WebGL 2. No install or API key needed.
+1. For a floating pet, go straight to the [Mac](#macos) or [Windows](#windows) portable app. To preview in a browser on either platform, [download the source ZIP](https://github.com/WangYeQianger/Deskling/archive/refs/heads/main.zip) and extract it. Open **`index.html`** locally in a browser with WebGL 2. No install or API key needed.
 2. Click Milk Bean’s name in the top left to switch to Helmet, Stanley, Ink or Miso. Stroke the forehead, drag, spin, or put your pet to sleep. Click **Desktop size** to see how the details read at 200 × 200.
 3. Select **Try Toast** for a floppy-eared puppy, or choose **Import JSON** to try a profile from [examples](examples). The pet follows the pointer in Live mode. The other views hold still for comparisons.
 
@@ -55,7 +55,15 @@ This preview awaits native Windows testing and has no Deskling publisher signatu
 
 ### macOS
 
-Run from source on macOS or for development on Windows. [Download the source ZIP](https://github.com/WangYeQianger/Deskling/archive/refs/heads/main.zip), extract it and install [Node.js LTS](https://nodejs.org/en/download) 22.12+ with npm. Open a terminal in the folder containing `package.json` and run each command in order.
+1. Requires **macOS 13 or later**. Check **Apple menu → About This Mac** and download the [Apple silicon (M series) ZIP](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.1-beta.1/Deskling-0.1.1-beta.1-macos-arm64.zip) or [Intel ZIP](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.1-beta.1/Deskling-0.1.1-beta.1-macos-x64.zip). [Checksums](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.1-beta.1/SHA256SUMS-macos.txt)
+2. Unzip and double-click **`Deskling.app`**. No Node.js installation is needed. Right-click Milk Bean near the bottom right of your main screen and try **Switch pet**.
+3. To use the studio, right-click the app in Finder, choose **Show Package Contents** and open `Contents/Resources/app/index.html` in a browser. Leave the bundle intact.
+
+This preview has an ad hoc signature only. It lacks Developer ID signing and Apple notarization, so macOS may block it on first launch. Keep protections enabled, consult [Apple’s guidance](https://support.apple.com/en-us/102445) or try the browser preview above.
+
+### Run from source (optional)
+
+To edit the code on either platform, [download the source ZIP](https://github.com/WangYeQianger/Deskling/archive/refs/heads/main.zip), extract it and install [Node.js LTS](https://nodejs.org/en/download) 22.12+ with npm. Open a terminal in the folder containing `package.json` and run each command in order.
 
 ```sh
 npm ci
@@ -68,7 +76,7 @@ Stay online during setup. The first `npm start` downloads the Electron runtime. 
 
 Right-click your pet and choose **Import JSON…** to load `my-pet.json`. The desktop app and browser have separate local storage. **Each desktop import replaces the previous custom pet. Keep the original JSON file.** Use the same menu to switch, spin, sleep, reload after editing code, or quit. Press Escape while the desktop pet is focused to exit.
 
-The Mac desktop entry has been tested on Apple silicon in a hidden Electron window. You can run the logic tests locally with `npm test`. Windows still needs a [hands-on desktop check](CONTRIBUTING.md#desktop-checklist).
+Both Mac ZIPs passed launch, pet switching, sleep, spin and quit checks on Apple silicon, using Rosetta for the Intel build. Intel Macs and Windows still need a [hands-on desktop check](CONTRIBUTING.md#desktop-checklist). Run the logic tests locally with `npm test`.
 
 ## What to expect
 

@@ -1,6 +1,6 @@
 # Deskling
 
-[English](README.md) · [Windows 免安装版](https://github.com/WangYeQianger/Deskling/releases/tag/v0.1.1-beta.1) · [macOS](#macos) · [交给 AI](docs/start.md#中文) · [多图提示词](docs/photos.zh-CN.md) · [实拍案例](docs/cases.md)
+[English](README.md) · [Windows 免安装版](#windows) · [Mac 免安装版](#macos) · [交给 AI](docs/start.md#中文) · [多图提示词](docs/photos.zh-CN.md) · [实拍案例](docs/cases.md)
 
 **把几张宠物照片交给自己的 AI，做一只住在桌面上的 3D 小伙伴。** 单边眼圈、白爪子、打卷的尾巴，先选出缩到桌面大小也能一眼认出的特征。
 
@@ -21,7 +21,7 @@
 
 ## 先玩一下
 
-1. Windows 用户想让桌宠直接住在桌面上，可以[下载免安装包](#windows)。想先在浏览器里体验，Mac 和 Windows 都可以[下载源码 ZIP](https://github.com/WangYeQianger/Deskling/archive/refs/heads/main.zip) 并完整解压，用支持 WebGL 2 的浏览器打开 **`index.html`**。无需安装依赖或填写 API 密钥。
+1. 想让桌宠住在桌面上，可以直接下载 [Mac](#macos) 或 [Windows](#windows) 免安装包。想先在浏览器里体验，就[下载源码 ZIP](https://github.com/WangYeQianger/Deskling/archive/refs/heads/main.zip) 并完整解压，用支持 WebGL 2 的浏览器打开 **`index.html`**。无需安装依赖或填写 API 密钥。
 2. 默认是小奶豆，点左上角的名字可以切换到 Helmet、Stanley、Ink 或 Miso。试试扫过额头、按住拖动、转圈、睡觉。点「桌面尺寸」可以看 200 × 200 下的效果。
 3. 想看看垂耳狗就点「先试试垂耳小狗 Toast」，也可以从 [examples](examples) 导入示例。选「互动」时，眼睛会跟着鼠标看。选固定视角时，脸会保持朝向，方便比对照片。
 
@@ -55,7 +55,15 @@
 
 ### macOS
 
-Mac 桌面版从源码启动，Windows 开发者也可以用这条路径。[下载源码 ZIP](https://github.com/WangYeQianger/Deskling/archive/refs/heads/main.zip) 并完整解压，安装带 npm 的 [Node.js LTS](https://nodejs.org/zh-cn/download) 22.12 或更高版本。在含有 `package.json` 的目录打开终端，逐行运行以下命令。
+1. 需要 **macOS 13 或更高版本**。在左上角苹果菜单的「关于本机」里查看芯片，下载 [Apple 芯片版（M 系列）](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.1-beta.1/Deskling-0.1.1-beta.1-macos-arm64.zip) 或 [Intel 版](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.1-beta.1/Deskling-0.1.1-beta.1-macos-x64.zip)。[校验值](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.1-beta.1/SHA256SUMS-macos.txt)
+2. 解压后双击 **`Deskling.app`**，无需安装 Node.js。小奶豆会出现在主屏幕右下角。右键点它，选「切换形象」。
+3. 想用造型工坊，在访达里右键点 App，选「显示包内容」，用浏览器打开 `Contents/Resources/app/index.html`。请保持包内文件不变。
+
+测试版只有本地临时签名，未经 Developer ID 签名和 Apple 公证。首次打开可能被系统拦截。请保留安全设置，参阅 [Apple 说明](https://support.apple.com/zh-cn/102445)，也可以用上方的浏览器体验方式。
+
+### 从源码运行（可选）
+
+需要改代码时，[下载源码 ZIP](https://github.com/WangYeQianger/Deskling/archive/refs/heads/main.zip) 并完整解压，安装带 npm 的 [Node.js LTS](https://nodejs.org/zh-cn/download) 22.12 或更高版本。在含有 `package.json` 的目录打开终端，逐行运行以下命令。
 
 ```sh
 npm ci
@@ -68,7 +76,7 @@ npm start
 
 右键点桌宠，选「导入 JSON…」，选择刚才导出的 `my-pet.json`。网页与桌面各自保存选择。**桌面版再导入时会替换上一个自定义形象，请保留原始 JSON 文件。** 右键还可以切换形象、转圈、睡觉、重新加载或退出。桌宠有焦点时，按 Esc 也能退出。
 
-Mac 已在 Apple 芯片设备上用隐藏的 Electron 窗口做过集成测试。可用 `npm test` 在本地跑逻辑测试。Windows 的显示、菜单和拖动还需要按[实机检查清单](CONTRIBUTING.md#desktop-checklist)验证。
+两个 Mac 包均已在 Apple 芯片 Mac 上解压并验证启动、切换形象、睡眠、转圈和退出，其中 Intel 版通过 Rosetta 运行。Intel Mac 和 Windows 仍需[实机验证](CONTRIBUTING.md#desktop-checklist)。源码的逻辑测试可用 `npm test` 运行。
 
 ## 使用前了解
 

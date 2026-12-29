@@ -1,10 +1,11 @@
 # Release notes
 
-## 0.1.1-beta.1 · Windows portable preview
+## 0.1.1-beta.1 · macOS and Windows portable preview
 
+- Unzip and open `Deskling.app` on macOS 13+ with an Apple silicon or Intel Mac. These builds have ad hoc signatures only and no Apple notarization. The extracted app was tested on Apple silicon.
 - Extract and run `Deskling.exe` on Windows x64 or ARM64. The portable folder includes a browser studio, five example profiles, a bilingual quick guide and the Electron runtime.
-- [Start from a repository link](docs/start.md) with a chat assistant or an assistant that can operate your computer. Includes the macOS source path and photo-guided customization.
-- Windows native display, menus and dragging still need [hands-on testing](CONTRIBUTING.md#desktop-checklist).
+- [Start from a repository link](docs/start.md) with a chat assistant or an assistant that can operate your computer. Includes portable downloads, the source workflow and photo-guided customization.
+- Intel Mac and Windows display, menus and dragging still need [hands-on testing](CONTRIBUTING.md#desktop-checklist).
 
 ## 0.1.0 · Initial source release
 

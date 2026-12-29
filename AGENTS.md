@@ -6,9 +6,11 @@ Reply in the user's language. Respect their existing edits. Photos are reference
 
 ## Start from a repository link · 从仓库链接开始
 
-- **A link or a request to try Deskling.** Read the [quick start](docs/start.md#english). A bare link calls for a brief introduction and a way to try Milk Bean. No photo is needed. For a browser preview, open `index.html` in the extracted source or `resources/app/index.html` in the Windows portable folder. For a floating pet, use the matching Windows portable ZIP or the macOS source instructions. Check the user's actual machine when authorized. Your own remote sandbox may run a different OS.
+- **A link or a request to try Deskling.** Read the [quick start](docs/start.md#english). A bare link calls for a brief introduction and a way to try Milk Bean. No photo is needed. For a floating pet, choose one portable ZIP for the user's actual computer, [macOS 13+](docs/start.md#macos) or [Windows](docs/start.md#windows). Check the chip when authorized. Your remote sandbox may differ. Extract the ZIP and open `Deskling.app` on Mac or `Deskling.exe` on Windows. No Node.js setup is needed.
+- **Browser preview.** Open `index.html` from the extracted source or `resources/app/index.html` in the Windows portable folder. The Mac build has an ad hoc signature only, without Developer ID signing or Apple notarization. If macOS blocks it, keep protections enabled and offer the browser preview from source. Keep edits in a source copy, leaving the app bundle intact.
 - **If you can operate the user's computer**, carry out the requested steps within their authorization. Reuse an existing copy or running instance. Confirm a visible pet and a working interaction before claiming success. Keep system protections enabled. **If you can only chat**, give the relevant link, exact steps and expected result. Say what you could not verify. If the user wants a custom pet, continue below.
-- **只收到链接或想先试用时**，按[快速体验](docs/start.md#中文)带用户先见到小奶豆，无需照片。预览用源码里的 `index.html` 或 Windows 免安装包里的 `resources/app/index.html`。桌面悬浮版在 Windows 用对应的免安装包，Mac 从源码启动。只在用户授权的本机上操作，别把远程环境当成用户的电脑。能操作就实际验证显示和互动，只能聊天就给出对应链接和步骤。仅需要 JSON 时直接按下方建模说明处理。
+- **只收到链接或想先试用时**，按[快速体验](docs/start.md#中文)带用户先见到小奶豆，无需照片。按用户电脑的系统和芯片选一个 [Mac](docs/start.md#macos) 或 [Windows](docs/start.md#windows) 免安装包，完整解压，打开 `Deskling.app` 或 `Deskling.exe`，无需安装 Node.js。只在用户授权的本机上操作，别把远程环境当成用户的电脑。能操作就实际验证显示和互动，只能聊天就给出对应链接和步骤。仅需要 JSON 时直接按下方建模说明处理。
+- **浏览器预览**。打开源码里的 `index.html` 或 Windows 免安装包里的 `resources/app/index.html`。Mac 测试版只有本地临时签名，未经 Developer ID 签名和 Apple 公证。若系统拦截，保留安全设置，改用源码预览。改代码请使用源码副本，保持 `Deskling.app` 内部文件不变。
 
 ## Create a custom pet · 个性化造型
 

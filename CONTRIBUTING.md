@@ -25,13 +25,25 @@ python3 scripts/portable.py
 
 Use `py -3` instead of `python3` if using the Windows Python launcher. The builder verifies both Windows runtimes against the installed Electron checksum manifest, includes only the listed app files and licenses, then writes two ZIPs and `SHA256SUMS.txt` into `dist/`. To use downloaded Electron archives offline, pass `--runtime-dir PATH`. Keep the launcher's matching `Deskling_wer.dll` and the rest of each directory intact.
 
+## Build the macOS ZIPs
+
+On a Mac with Xcode Command Line Tools, Python 3.9+ and the same Node.js toolchain, run the following from the repository root.
+
+```sh
+npm ci --ignore-scripts
+npm test
+python3 scripts/portable_macos.py
+```
+
+The [Mac builder](scripts/portable_macos.py) verifies the pinned runtimes and uses the same app files as the Windows builder. It signs nested code and the app ad hoc, then unpacks both archives and verifies their signatures and architectures. Find the Apple silicon and Intel ZIPs and `SHA256SUMS-macos.txt` in `dist/`. Use `--runtime-dir PATH` to supply a cache of Electron ZIPs. Ad hoc signing checks bundle integrity only. It provides no Developer ID or Apple notarization.
+
 ## Desktop checklist
 
 Use a fresh extracted copy and report the OS, CPU, ZIP filename or source version, and display scaling.
 
-- [ ] On Windows, extract the appropriate [portable ZIP](docs/start.md#windows) and double-click `Deskling.exe` with the network disconnected. For a source build, run `npm ci` and `npm start` online. Look for one transparent character near the lower right and check clicks around the edges.
+- [ ] Unzip the [Mac](docs/start.md#macos) or [Windows](docs/start.md#windows) build for your processor. Double-click `Deskling.app` or `Deskling.exe` with the network disconnected. If the OS blocks startup, report the message and keep protections enabled. For a source build, run `npm ci` and `npm start` online. Look for one transparent character near the lower right and check clicks around the edges.
 - [ ] Right-click to try Helmet, Stanley and Ink. Open the menu again after each switch. Sleep, wake and spin.
-- [ ] Import `examples/toast.json` (under `resources/app/` in the ZIP). Reload, then quit and reopen. Check that Toast returns. Keep a copy of your current custom JSON before replacing it.
+- [ ] Import [examples/toast.json](examples/toast.json) from a source copy. Reload, then quit and reopen. Check that Toast returns. Keep a copy of your current custom JSON before replacing it.
 - [ ] Try invalid JSON. The previous model remains usable. Cancel a file picker.
 - [ ] Drag across displays if available. Test a second monitor with a different scale and one to the left of the primary display.
 - [ ] Quit from the menu. No pet window should remain.

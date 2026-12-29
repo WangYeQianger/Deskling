@@ -36,20 +36,24 @@ test('local documentation links and all file preview scripts resolve', () => {
   }
 })
 
-test('both guides and the AI entry point link to matching Windows preview assets', () => {
+test('both guides and the AI entry point link to matching macOS and Windows previews', () => {
   const {version} = JSON.parse(read('package.json'))
   const base = 'https://github.com/WangYeQianger/Deskling/releases/download/v'+version+'/'
   for (const doc of ['README.md','README.zh-CN.md','docs/start.md']) {
     const guide = read(doc)
-    for (const arch of ['x64','arm64']) {
-      const asset = base+'Deskling-'+version+'-windows-'+arch+'.zip'
-      assert.ok(guide.includes('('+asset+')'), doc+' missing '+asset)
+    for (const platform of ['windows','macos']) {
+      for (const arch of ['x64','arm64']) {
+        const asset = base+'Deskling-'+version+'-'+platform+'-'+arch+'.zip'
+        assert.ok(guide.includes('('+asset+')'), doc+' missing '+asset)
+      }
     }
-    for (const entry of ['Deskling.exe','resources/app/index.html','npm ci','npm start']) {
+    for (const entry of ['Deskling.exe','Deskling.app','resources/app/index.html',
+                         'Contents/Resources/app/index.html','npm ci','npm start']) {
       assert.ok(guide.includes(entry),doc+' missing '+entry)
     }
   }
   assert.ok(read('docs/start.md').includes('('+base+'SHA256SUMS.txt)'))
+  assert.ok(read('docs/start.md').includes('('+base+'SHA256SUMS-macos.txt)'))
 })
 
 test('default code model loads and produces finite shapes while asleep or held', () => {
