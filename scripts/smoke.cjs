@@ -18,7 +18,7 @@ function fail(error) {
 }
 process.on('uncaughtException', fail)
 process.on('unhandledRejection', fail)
-setTimeout(() => fail('Timed out waiting for Deskling'), 30000).unref()
+setTimeout(() => fail('Timed out waiting for Deskling'), 45000).unref()
 app.whenReady().then(() => {
   screen.getCursorScreenPoint = () => ({ ...point })
   Menu.prototype.popup = function () { menu = this }
@@ -34,7 +34,18 @@ app.once('browser-window-created', (_, win) => {
   page.on('did-fail-load', (_, code, reason) => fail('Failed to load ' + code + ' ' + reason))
   page.on('console-message', e => { if (e.level === 'error') console.error(e.message) })
   const run = js => page.executeJavaScript(js)
-  const open = () => { page.emit('context-menu', {}, {}); return menu.items }
+  const open = () => {
+    menu = null
+    page.emit('context-menu', {}, {})
+    assert.ok(menu, 'Expected the pet context menu to open')
+    return menu.items
+  }
+  const petItem = name => {
+    const pets = open().find(item => item.submenu).submenu.items
+    const item = pets.find(item => item.label.split(' · ')[0] === name)
+    assert.ok(item, 'Missing pet in context menu: ' + name)
+    return item
+  }
   const until = async condition => {
     for(let i = 0; i < 50; i++){
       if (await run(condition)) return
@@ -66,18 +77,24 @@ app.once('browser-window-created', (_, win) => {
     await run('window.petHost.endDrag()')
     assert.deepEqual(win.getPosition(), [x-55,y-45])
     console.log('Dragged pet')
-    open()[0].submenu.items[1].click()
+    petItem('Miso').click()
     await until("document.title === 'Deskling · Miso'")
     console.log('Selected Miso')
-    open()[1].click()
+    open().find(item => item.label === 'Import JSON…' || item.label === '导入 JSON…').click()
     await until("document.title === 'Deskling · Toast'")
     await wait(150)
-    const petItem = name => open()[0].submenu.items.find(item => item.label.split(' · ')[0] === name)
     assert.equal(petItem('Toast').checked, true)
-    open().find(item=>item.id==='sleep').click()
-    await until("!document.querySelector('#dream').hidden")
-    open().find(item=>item.id==='spin').click()
-    await until("document.querySelector('#dream').hidden")
+    async function sleepAndSpin() {
+      open().find(item=>item.id==='sleep').click()
+      await until("!document.querySelector('#dream').hidden")
+      // Let the model settle all the way into its sleeping pose.
+      await wait(1100)
+      open().find(item=>item.id==='spin').click()
+      await until("document.querySelector('#dream').hidden")
+      await wait(350)
+      assert.ok(await run("document.querySelector('#problem').hidden"))
+    }
+    await sleepAndSpin()
     console.log('Exercised import, sleep, spin')
     async function reloadAs(name) {
       const reload = new Promise(resolve => page.once('did-finish-load',resolve))
@@ -86,6 +103,27 @@ app.once('browser-window-created', (_, win) => {
       await until(`document.title === 'Deskling · ${name}' && document.querySelector('#problem').hidden`)
     }
     await reloadAs('Toast')
+    const zh = app.getLocale().startsWith('zh')
+    const studioZh = await run("document.documentElement.lang.startsWith('zh')")
+    for (const [id, enName, zhName] of [['pikachu', 'Detective Pikachu', '大侦探皮卡丘'],
+                                       ['lamb', 'Lazy Goat', '懒羊羊']]) {
+      const name = zh ? zhName : enName
+      petItem(name).click()
+      await until(`document.querySelector('#character').value === '${id}'`)
+      assert.ok(await run("document.querySelector('#save').hidden"))
+      await sleepAndSpin()
+      await reloadAs(studioZh ? zhName : enName)
+      assert.equal(await run("document.querySelector('#character').value"), id)
+      assert.ok(petItem(name).checked)
+      // Confirm the restored model has painted opaque pixels on the fresh canvas.
+      await until(`(() => {
+        const gl = document.querySelector('canvas').getContext('webgl2')
+        const line = new Uint8Array(gl.drawingBufferHeight * 4)
+        gl.readPixels(gl.drawingBufferWidth / 2, 0, 1, gl.drawingBufferHeight, gl.RGBA, gl.UNSIGNED_BYTE, line)
+        return document.querySelector('#problem').hidden && line.some((v,i) => i % 4 === 3 && v > 128)
+      })()`)
+      console.log('Restored', id)
+    }
     for (const [id, name] of [['calico','Helmet'], ['corgi','Stanley'], ['lop','Ink']]) {
       petItem(name).click()
       await until(`document.querySelector('#character').value === '${id}'`)

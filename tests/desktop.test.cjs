@@ -93,6 +93,7 @@ async function shell(locale = 'en-US') {
   }
   await app.whenReady()
   state.openMenu = () => { page.emit('context-menu'); return state.menu }
+  state.pets = () => state.openMenu().find(item => item.submenu).submenu
   return state
 }
 
@@ -119,18 +120,17 @@ test('only the main frame sets names and menu selection, callbacks receive no IP
   host.onCharacter((...args) => calls.push(args))
   host.onSpin((...args) => calls.push(args))
   host.onSleep((...args) => calls.push(args))
-  assert.equal(s.openMenu()[0].submenu.length, 5)
+  assert.equal(s.pets().length, 7)
   host.setCharacter('custom', '豆豆', '小橙')
   s.page.ipc.emit('current-character', { senderFrame: {} }, 'miso', 'bad', '')
   host.setCharacter('unknown', 'bad', '')
   const menu = s.openMenu()
-  assert.equal(menu[0].label, '切换形象')
-  const pets = menu[0].submenu
+  const pets = menu.find(item => item.label === '切换形象').submenu
   assert.deepEqual(Array.from(pets, p => p.label), [
-    '豆豆', 'Miso', 'Helmet · 三花猫', 'Stanley · 柯基', 'Ink · 垂耳兔', '小橙'
+    '豆豆', 'Miso', 'Helmet · 三花猫', 'Stanley · 柯基', 'Ink · 垂耳兔', '大侦探皮卡丘', '懒羊羊', '小橙'
   ])
   assert.equal(pets.find(p => p.checked).label, '小橙')
-  pets[1].click()
+  pets.find(p => p.label === 'Miso').click()
   for (const label of ['转个圈', '睡觉 / 醒来', '重新加载', '退出 Deskling']) {
     menu.find(item => item.label === label).click()
   }
@@ -138,7 +138,7 @@ test('only the main frame sets names and menu selection, callbacks receive no IP
   assert.ok(s.reloaded && s.quit)
 })
 
-test('photo examples switch by profile ID without replacing the custom slot', async () => {
+test('built-in characters and photo examples switch by ID without replacing the custom slot', async () => {
   const s = await shell()
   const chosen = []
   s.petHost.onCharacter(id => {
@@ -146,12 +146,14 @@ test('photo examples switch by profile ID without replacing the custom slot', as
     s.petHost.setCharacter(id, 'Milk Bean', 'Toast')
   })
   s.petHost.setCharacter('custom', 'Milk Bean', 'Toast')
-  const pets = () => s.openMenu()[0].submenu
-  for (const label of ['Helmet · Calico cat', 'Stanley · Corgi', 'Ink · Lop rabbit', 'Toast']) {
-    pets().find(p => p.label === label).click()
-    assert.equal(pets().find(p => p.checked).label, label)
+  for (const label of ['Detective Pikachu', 'Lazy Goat', 'Helmet · Calico cat', 'Stanley · Corgi', 'Ink · Lop rabbit', 'Toast']) {
+    s.pets().find(p => p.label === label).click()
+    const checked = s.pets().filter(p => p.checked)
+    assert.deepEqual(Array.from(checked, p => p.label), [label])
+    // Choosing the current pet again must leave the renderer alone.
+    checked.find(p => p.label === label).click()
   }
-  assert.deepEqual(chosen, ['calico', 'corgi', 'lop', 'custom'])
+  assert.deepEqual(chosen, ['pikachu', 'lamb', 'calico', 'corgi', 'lop', 'custom'])
 })
 
 test('only picker-selected UTF-8 JSON text reaches the page, with a 16 KiB limit', async () => {

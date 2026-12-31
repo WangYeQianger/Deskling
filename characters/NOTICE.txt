@@ -1,0 +1,9 @@
+Deskling · Third-party characters / 第三方角色说明
+
+Detective Pikachu and Lazy Goat are unofficial fan models. Deskling is
+independent of the respective rights holders. The MIT license for the
+project code does not grant rights to third-party characters, names or
+trademarks. No endorsement or affiliation is implied.
+
+大侦探皮卡丘、懒羊羊为非官方同人模型。Deskling 与相关权利方无关联。
+项目代码的 MIT 许可不授予第三方角色形象、名称或商标的使用权。

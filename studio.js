@@ -8,6 +8,7 @@
   const labels = {
     zh:{
       calico:'三花猫', corgi:'柯基', lop:'垂耳兔',
+      pikachu:'大侦探皮卡丘', lamb:'懒羊羊',
       language:'English', size:'桌面尺寸', switch:'切换形象', live:'互动', front:'正面',
       side:'朝右', back:'背面', other:'朝左', pat:'摸摸头', turn:'转个圈', sleep:'睡一觉', wake:'叫醒它',
       diy:'造型工坊', heading:'用照片做一只桌宠', photos:'选几张宠物照片',
@@ -23,6 +24,7 @@
     },
     en:{
       calico:'Calico cat', corgi:'Corgi', lop:'Lop rabbit',
+      pikachu:'Detective Pikachu', lamb:'Lazy Goat',
       language:'简体中文', size:'Desktop size', switch:'Switch pet', live:'Live', front:'Front',
       side:'Face right', back:'Back', other:'Face left', pat:'Pet', turn:'Spin', sleep:'Sleep', wake:'Wake up',
       diy:'Pet studio', heading:'From photos to a pet', photos:'Pick a few photos',
@@ -73,6 +75,12 @@
   for (const [id, profile] of Object.entries(profiles)) {
     models[id] = DesklingProfile.create(profile)
   }
+  // Only allocate the detailed meshes and paint canvases on first selection.
+  const characters = { pikachu: createPikachu, lamb: createLamb }
+  for (const id of Object.keys(characters)) models[id] = null
+  function modelFor(id) {
+    return models[id] ??= characters[id]()
+  }
   if (saved.custom) {
     try {
       custom = DesklingProfile.parse(JSON.stringify(saved.custom))
@@ -82,16 +90,21 @@
   function displayNames() {
     const name = models.pet?.name === '小奶豆' ? t('bean') : models.pet?.name
     picker.replaceChildren()
-    for (const [id, model] of Object.entries(models)) {
-      const label = id === 'pet' ? name : model.name
-      picker.add(new Option(t(id) ? label + ' · ' + t(id) : label, id))
+    function displayName(id) {
+      if (id === 'pet') return name
+      return Object.hasOwn(characters, id) ? t(id) : models[id].name
+    }
+    for (const id of Object.keys(models)) {
+      const label = displayName(id)
+      const detail = Object.hasOwn(DesklingKit.cases, id) ? ' · ' + t(id) : ''
+      picker.add(new Option(label + detail, id))
     }
     picker.value = current
-    const selected = current === 'pet' ? name : models[current].name
+    const selected = displayName(current)
     $('#pet-name').textContent = selected
     $('canvas').setAttribute('aria-label', selected)
     document.title = 'Deskling · ' + selected
-    $('#save').hidden = current === 'pet'
+    $('#save').hidden = current !== 'custom' && !Object.hasOwn(profiles, current)
     host?.setCharacter(current, name || '', custom?.name || '')
   }
   function translate() {
@@ -107,7 +120,7 @@
     if (!Object.hasOwn(models, id)) return
     $('#problem').hidden = true
     current = id
-    player.choose(models[id])
+    player.choose(modelFor(id))
     displayNames()
     return store()
   }
@@ -178,7 +191,7 @@
   current = Object.hasOwn(models,saved.current) ? saved.current : (models.pet ? 'pet' : 'miso')
   translate()
   try {
-    player = createPlayer(models[current], sleepLabel, problem)
+    player = createPlayer(modelFor(current), sleepLabel, problem)
     host?.onCharacter(select)
     host?.onImport(text => {
       try { apply(text) } catch (e) { message(t('invalid')+' '+e.message) }

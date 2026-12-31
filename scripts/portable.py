@@ -19,6 +19,7 @@ ELECTRON = PKG["devDependencies"]["electron"]
 FILES = [
     "desktop.cjs", "preload.cjs", "index.html", "boot.js", "studio.css",
     "studio.js", "renderer.js", "play.js", "kit.js", "profile.js", "pet.js",
+    "characters/pikachu.js", "characters/lamb.js", "characters/NOTICE.txt",
     "examples/miso.json", "examples/toast.json", "examples/calico.json",
     "examples/corgi.json", "examples/lop.json", "LICENSE",
 ]

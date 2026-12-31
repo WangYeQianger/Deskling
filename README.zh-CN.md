@@ -10,10 +10,12 @@
 
 ![草地上，左边的大侦探皮卡丘招手，中间的小奶豆跳起来，右边的懒羊羊捧起脸](docs/media/showcase.webp)
 
-**小奶豆**是开源版的默认桌宠。两侧的皮卡丘、懒羊羊和下方特效来自定制版本，仅作演示。下载的源码里没有这两个角色的模型或放电功能。
+默认桌宠是**小奶豆**。想换成**大侦探皮卡丘**或**懒羊羊**，在桌面上右键点小奶豆，选「切换形象」，在浏览器里点左上角的名字。网页版和 Mac、Windows 免安装版都有七个内置形象。
 
 <details>
-<summary>展开看皮卡丘的「十万伏特」和屏幕裂纹效果（含闪光）</summary>
+<summary>展开看皮卡丘的「十万伏特」和屏幕裂纹效果（仅演示，含闪光）</summary>
+
+这段特效来自定制版。当前版本已内置大侦探皮卡丘，未包含放电和屏幕裂纹功能。
 
 ![皮卡丘从两颊蓄电，闪电击中画面右侧，裂纹扩散后逐渐消失](docs/media/thunderbolt.webp)
 
@@ -22,7 +24,7 @@
 ## 先玩一下
 
 1. 想让桌宠住在桌面上，可以直接下载 [Mac](#macos) 或 [Windows](#windows) 免安装包。想先在浏览器里体验，就[下载源码 ZIP](https://github.com/WangYeQianger/Deskling/archive/refs/heads/main.zip) 并完整解压，用支持 WebGL 2 的浏览器打开 **`index.html`**。无需安装依赖或填写 API 密钥。
-2. 默认是小奶豆，点左上角的名字可以切换到 Helmet、Stanley、Ink 或 Miso。试试扫过额头、按住拖动、转圈、睡觉。点「桌面尺寸」可以看 200 × 200 下的效果。
+2. 名单里还有 Miso、三花猫 Helmet、柯基 Stanley 和垂耳兔 Ink。试试扫过额头、按住拖动、转圈、睡觉。点「桌面尺寸」可以看 200 × 200 下的效果。
 3. 想看看垂耳狗就点「先试试垂耳小狗 Toast」，也可以从 [examples](examples) 导入示例。选「互动」时，眼睛会跟着鼠标看。选固定视角时，脸会保持朝向，方便比对照片。
 
 ![三花猫 Helmet、柯基 Stanley 和垂耳兔 Ink 依次转身、趴下睡觉](docs/media/photo-pets.gif)
@@ -39,7 +41,7 @@
 
 把 AI 返回的内容粘到「导入 JSON」，点「使用这个形象」。对照正面、两个侧面、背面和睡姿。哪里不像，就把上一版 JSON 和具体差异发回同一个对话，每轮只改一两处。[看看 Coco 的四视图测试](docs/coco.md)。
 
-点「导出 JSON」下载 `my-pet.json`。自定义形象只有一个位置，换下一只前请先导出。切换到小奶豆后，如果要导出之前的宠物，先从左上角切回它。浏览器允许本地存储时会记住上一次选择。
+选中自己的宠物，点「导出 JSON」下载 `my-pet.json`。自定义形象只有一个位置，换下一只前请先导出。浏览器允许本地存储时会记住上一次选择。小奶豆、大侦探皮卡丘和懒羊羊由 JavaScript 代码建模，选中这三个形象时会隐藏「导出 JSON」。
 
 ![Deskling 本地造型工坊与三花猫 Miso](docs/media/studio-zh.png)
 
@@ -47,7 +49,7 @@
 
 ### Windows
 
-1. 下载 [Intel / AMD x64 免安装包](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.1-beta.1/Deskling-0.1.1-beta.1-windows-x64.zip) 或 [ARM64 免安装包](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.1-beta.1/Deskling-0.1.1-beta.1-windows-arm64.zip)。在「设置 → 系统 → 关于」查看系统类型。[版本说明与校验值](docs/start.md#windows)
+1. 下载 [Intel / AMD x64 免安装包](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.2-beta.1/Deskling-0.1.2-beta.1-windows-x64.zip) 或 [ARM64 免安装包](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.2-beta.1/Deskling-0.1.2-beta.1-windows-arm64.zip)。在「设置 → 系统 → 关于」查看系统类型。[版本说明与校验值](docs/start.md#windows)
 2. 右键 ZIP，选「全部解压」，进入 `Deskling` 文件夹，双击 **`Deskling.exe`**。请保留整个文件夹，无需安装 Node.js。
 3. 小奶豆会出现在主屏幕右下角。右键可切换形象。想用自己的照片做造型，用浏览器打开包内 **`resources/app/index.html`** 即可。
 
@@ -55,7 +57,7 @@
 
 ### macOS
 
-1. 需要 **macOS 13 或更高版本**。在左上角苹果菜单的「关于本机」里查看芯片，下载 [Apple 芯片版（M 系列）](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.1-beta.1/Deskling-0.1.1-beta.1-macos-arm64.zip) 或 [Intel 版](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.1-beta.1/Deskling-0.1.1-beta.1-macos-x64.zip)。[校验值](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.1-beta.1/SHA256SUMS-macos.txt)
+1. 需要 **macOS 13 或更高版本**。在左上角苹果菜单的「关于本机」里查看芯片，下载 [Apple 芯片版（M 系列）](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.2-beta.1/Deskling-0.1.2-beta.1-macos-arm64.zip) 或 [Intel 版](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.2-beta.1/Deskling-0.1.2-beta.1-macos-x64.zip)。[校验值](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.2-beta.1/SHA256SUMS-macos.txt)
 2. 解压后双击 **`Deskling.app`**，无需安装 Node.js。小奶豆会出现在主屏幕右下角。右键点它，选「切换形象」。
 3. 想用造型工坊，在访达里右键点 App，选「显示包内容」，用浏览器打开 `Contents/Resources/app/index.html`。请保持包内文件不变。
 
@@ -83,6 +85,6 @@ npm start
 - JSON 模板提供有限的体型、耳形、尾巴和花纹位置，适合做 Q 版桌宠。成品相似度取决于照片和 AI。需要细致还原时，可以改用编程方式。
 - Deskling 本地运行，不接收照片，不连接 AI 服务。发给 AI 的照片由你选择的服务处理，请先裁掉地址、脸和铭牌上的联系方式。
 - 导入的 JSON 只包含数据，最大 16 KiB。格式报错时把原文和报错发给 AI 修正。`pet.js` 会运行代码，请只使用经过检查、可信的内容。
-- 代码采用 MIT 许可。两段定制演示中的第三方角色形象不在该许可范围内。
+- Deskling 是独立项目，与大侦探皮卡丘、懒羊羊的权利人无官方关联。MIT 许可仅适用于代码，不授予第三方角色形象或商标的使用权。
 
 [更多桌宠动图](docs/media/deskling.gif) · [参与开发](CONTRIBUTING.md) · [更新记录](CHANGELOG.md) · [MIT 许可证](LICENSE)

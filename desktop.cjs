@@ -89,6 +89,8 @@ app.whenReady().then(() => {
     calico: require('./examples/calico.json').name + (zh ? ' · 三花猫' : ' · Calico cat'),
     corgi: require('./examples/corgi.json').name + (zh ? ' · 柯基' : ' · Corgi'),
     lop: require('./examples/lop.json').name + (zh ? ' · 垂耳兔' : ' · Lop rabbit'),
+    pikachu: zh ? '大侦探皮卡丘' : 'Detective Pikachu',
+    lamb: zh ? '懒羊羊' : 'Lazy Goat',
     custom: ''
   }
   const clean = text => typeof text === 'string'

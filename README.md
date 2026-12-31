@@ -10,10 +10,12 @@ Share this repository link with your assistant to get started. For a guided walk
 
 ![Detective Pikachu waves on the left, Milk Bean hops in the middle and Lazy Goat cups his cheeks on the right](docs/media/showcase.webp)
 
-**Milk Bean** is the default pet in this project. Pikachu, Lazy Goat and the lightning effect are custom demos. The download does not include those two character models or the effect.
+Start with **Milk Bean**, then try **Detective Pikachu** or **Lazy Goat**. All seven built-in pets are available in the browser and both desktop apps. Right-click your desktop pet and choose **Switch pet**, or click the name at the top left of the browser preview.
 
 <details>
-<summary>Watch Pikachu's Thunderbolt crack the screen (contains flashes)</summary>
+<summary>Watch Pikachu's Thunderbolt crack the screen (demo only, contains flashes)</summary>
+
+The lightning and cracked-screen effects come from a custom build. This release includes the character without those effects.
 
 ![Lightning jumps from Pikachu's cheeks and cracks spread across the screen before fading away](docs/media/thunderbolt.webp)
 
@@ -22,7 +24,7 @@ Share this repository link with your assistant to get started. For a guided walk
 ## Try it in a browser
 
 1. For a floating pet, go straight to the [Mac](#macos) or [Windows](#windows) portable app. To preview in a browser on either platform, [download the source ZIP](https://github.com/WangYeQianger/Deskling/archive/refs/heads/main.zip) and extract it. Open **`index.html`** locally in a browser with WebGL 2. No install or API key needed.
-2. Click Milk Bean’s name in the top left to switch to Helmet, Stanley, Ink or Miso. Stroke the forehead, drag, spin, or put your pet to sleep. Click **Desktop size** to see how the details read at 200 × 200.
+2. The picker also includes Miso, Helmet the calico cat, Stanley the corgi and Ink the lop rabbit. Stroke the forehead, drag, spin or put your pet to sleep. Click **Desktop size** to see how the details read at 200 × 200.
 3. Select **Try Toast** for a floppy-eared puppy, or choose **Import JSON** to try a profile from [examples](examples). The pet follows the pointer in Live mode. The other views hold still for comparisons.
 
 ![Helmet the calico cat, Stanley the corgi and Ink the lop rabbit spin and settle into a nap](docs/media/photo-pets.gif)
@@ -39,7 +41,7 @@ Share this repository link with your assistant to get started. For a guided walk
 
 Paste the reply into **Import JSON** and choose **Use this pet**. Check the front, both sides, back and sleeping pose. If a marking is flipped, send the earlier JSON and a correction to the same chat. [See how four views of Coco translated to a profile](docs/coco.md).
 
-**Export JSON** downloads `my-pet.json`. Keep a copy before importing another pet. The studio remembers one custom profile when local storage is available. If you have switched to Milk Bean, switch back to your custom name to export it.
+Select your custom pet and click **Export JSON** to download `my-pet.json`. The studio remembers one custom profile when local storage is available. Keep a copy before importing another pet. Milk Bean, Detective Pikachu and Lazy Goat use JavaScript models, so the studio hides **Export JSON** for those three.
 
 ![Deskling studio showing Miso, fixed camera views and photo instructions](docs/media/studio.png)
 
@@ -47,7 +49,7 @@ Paste the reply into **Import JSON** and choose **Use this pet**. Check the fron
 
 ### Windows
 
-1. Download the [Intel / AMD x64 ZIP](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.1-beta.1/Deskling-0.1.1-beta.1-windows-x64.zip) or the [ARM64 ZIP](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.1-beta.1/Deskling-0.1.1-beta.1-windows-arm64.zip). Check **Settings → System → About → System type** if unsure. [Release and checksums](docs/start.md#windows)
+1. Download the [Intel / AMD x64 ZIP](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.2-beta.1/Deskling-0.1.2-beta.1-windows-x64.zip) or the [ARM64 ZIP](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.2-beta.1/Deskling-0.1.2-beta.1-windows-arm64.zip). Check **Settings → System → About → System type** if unsure. [Release and checksums](docs/start.md#windows)
 2. Right-click the ZIP, choose **Extract All**, open the `Deskling` folder and double-click **`Deskling.exe`**. Keep the entire folder together. No Node.js installation is needed.
 3. Look for Milk Bean near the bottom right of your screen. Right-click to switch pets. To customize your pet, open **`resources/app/index.html`** in a browser.
 
@@ -55,7 +57,7 @@ This preview awaits native Windows testing and has no Deskling publisher signatu
 
 ### macOS
 
-1. Requires **macOS 13 or later**. Check **Apple menu → About This Mac** and download the [Apple silicon (M series) ZIP](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.1-beta.1/Deskling-0.1.1-beta.1-macos-arm64.zip) or [Intel ZIP](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.1-beta.1/Deskling-0.1.1-beta.1-macos-x64.zip). [Checksums](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.1-beta.1/SHA256SUMS-macos.txt)
+1. Requires **macOS 13 or later**. Check **Apple menu → About This Mac** and download the [Apple silicon (M series) ZIP](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.2-beta.1/Deskling-0.1.2-beta.1-macos-arm64.zip) or [Intel ZIP](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.2-beta.1/Deskling-0.1.2-beta.1-macos-x64.zip). [Checksums](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.2-beta.1/SHA256SUMS-macos.txt)
 2. Unzip and double-click **`Deskling.app`**. No Node.js installation is needed. Right-click Milk Bean near the bottom right of your main screen and try **Switch pet**.
 3. To use the studio, right-click the app in Finder, choose **Show Package Contents** and open `Contents/Resources/app/index.html` in a browser. Leave the bundle intact.
 
@@ -83,6 +85,6 @@ Both Mac ZIPs passed launch, pet switching, sleep, spin and quit checks on Apple
 - The JSON route makes a stylized 3D character from a fixed set of shapes and marking positions. Fine stripes, asymmetric ear shapes and complex anatomy are better suited to the code route. Results depend on the photos and assistant.
 - Deskling runs locally. It has no photo upload or AI service. Any photos you send to your assistant are handled by that provider. Remove personal details before sharing.
 - Profiles are data, limited to 16 KiB. Only use JavaScript files you have reviewed and trust. If an import fails, send the JSON and the exact error back to your AI for repair.
-- The MIT license covers the code. Third-party characters depicted in the two custom demos are excluded.
+- Deskling is an independent project with no official affiliation with the owners of Detective Pikachu or Lazy Goat. The MIT license covers code only and grants no rights to third-party characters or trademarks.
 
 [More pets in motion](docs/media/deskling.gif) · [Contribute](CONTRIBUTING.md) · [Release notes](CHANGELOG.md) · [MIT license](LICENSE)

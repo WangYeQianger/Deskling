@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.1.2-beta.1 · Detective Pikachu and Lazy Goat
+
+- Choose from seven built-in pets in the browser or the [Mac and Windows apps](docs/start.md). Milk Bean remains the default. Toast is still available as an import example.
+- The studio hides JSON export for the three code models, Milk Bean, Detective Pikachu and Lazy Goat. The README's Thunderbolt effect remains a separate demo.
+- Deskling has no official affiliation with the character owners. The MIT license covers code only and grants no rights to third-party characters or trademarks.
+
 ## 0.1.1-beta.1 · macOS and Windows portable preview
 
 - Unzip and open `Deskling.app` on macOS 13+ with an Apple silicon or Intel Mac. These builds have ad hoc signatures only and no Apple notarization. The extracted app was tested on Apple silicon.

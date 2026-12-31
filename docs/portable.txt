@@ -1,7 +1,8 @@
 Deskling · Windows 免安装版 / Windows portable
 
 1. 右键点击 ZIP，选择“全部解压”。保留整个文件夹，双击 Deskling.exe。
-2. 看主屏幕右下角。拖动小奶豆，右键切换形象、转圈、睡觉或退出。
+2. 在主屏幕右下角右键点小奶豆，选“切换形象”，试试大侦探皮卡丘或懒羊羊。
+   七个内置形象都能直接切换。右键还可以转圈、睡觉或退出。
 3. 用浏览器打开 resources\app\index.html 进入本地造型工坊。
    点“复制提示词”，和 3–6 张照片或文字描述一起发给自己的 AI。
    把回复粘贴到“导入 JSON”，预览后导出 my-pet.json。
@@ -9,9 +10,11 @@ Deskling · Windows 免安装版 / Windows portable
 
 不需要安装 Node.js。偏好和自定义形象保存在当前用户的 %APPDATA%\Deskling-Community 目录。
 若系统阻止启动，请保留安全设置，先试浏览器预览。反馈问题时请注明 Windows 版本、处理器和显示缩放比例。
+Deskling 与第三方角色的权利人无官方关联。MIT 许可仅适用于代码，不授予第三方角色形象或商标的使用权。
 
 1. Extract all files from the ZIP. Keep the entire folder together and double-click Deskling.exe.
-2. Look near the bottom right of your main screen. Drag Milk Bean or right-click to switch pets, spin, sleep or quit.
+2. Right-click Milk Bean near the bottom right of your main screen and choose Switch pet.
+   Try Detective Pikachu, Lazy Goat or any of the other five pets. Right-click to spin, sleep or quit.
 3. Open resources\app\index.html in your browser to use the local studio.
    Copy the prompt and send it to your AI with 3–6 photos or a description.
    Paste the reply into Import JSON, preview your pet and export my-pet.json.
@@ -21,6 +24,8 @@ Deskling · Windows 免安装版 / Windows portable
 No Node.js installation required. Settings and the current profile are stored in %APPDATA%\Deskling-Community.
 If Windows blocks startup, keep system protections on and try the browser preview.
 When reporting an issue, include your Windows version, CPU and display scaling.
+Deskling is an independent project with no official affiliation with the character owners.
+The MIT license covers code only and grants no rights to third-party characters or trademarks.
 
 https://github.com/WangYeQianger/Deskling
 https://github.com/WangYeQianger/Deskling/issues
