@@ -12,10 +12,13 @@ Share this repository link with your assistant to get started. For a guided walk
 
 Start with **Milk Bean**, then try **Detective Pikachu** or **Lazy Goat**. All seven built-in pets are available in the browser and both desktop apps. Right-click your desktop pet and choose **Switch pet**, or click the name at the top left of the browser preview.
 
-<details>
-<summary>Watch Pikachu's Thunderbolt crack the screen (demo only, contains flashes)</summary>
+**Thunderbolt contains flashes.** Only Detective Pikachu can trigger it, and only when you ask. The lightning strikes a temporary overlay. The cracks fade and Pikachu returns to its spot after about 4.6 seconds. Reduce Motion simplifies the effect.
 
-The lightning and cracked-screen effects come from a custom build. This release includes the character without those effects.
+- **Desktop** — Right-click Pikachu and choose **Thunderbolt · Crack screen (flashes)**. To stop early, move the pointer about 100 points or press **Esc** while the pet has focus.
+- **Browser** — Click **Thunderbolt**. Click the page or press **Esc** to stop.
+
+<details>
+<summary>Watch Thunderbolt crack the screen (contains flashes)</summary>
 
 ![Lightning jumps from Pikachu's cheeks and cracks spread across the screen before fading away](docs/media/thunderbolt.webp)
 
@@ -49,7 +52,7 @@ Select your custom pet and click **Export JSON** to download `my-pet.json`. The 
 
 ### Windows
 
-1. Download the [Intel / AMD x64 ZIP](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.2-beta.1/Deskling-0.1.2-beta.1-windows-x64.zip) or the [ARM64 ZIP](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.2-beta.1/Deskling-0.1.2-beta.1-windows-arm64.zip). Check **Settings → System → About → System type** if unsure. [Release and checksums](docs/start.md#windows)
+1. Download the [Intel / AMD x64 ZIP](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.3-beta.1/Deskling-0.1.3-beta.1-windows-x64.zip) or the [ARM64 ZIP](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.3-beta.1/Deskling-0.1.3-beta.1-windows-arm64.zip). Check **Settings → System → About → System type** if unsure. [Release and checksums](docs/start.md#windows)
 2. Right-click the ZIP, choose **Extract All**, open the `Deskling` folder and double-click **`Deskling.exe`**. Keep the entire folder together. No Node.js installation is needed.
 3. Look for Milk Bean near the bottom right of your screen. Right-click to switch pets. To customize your pet, open **`resources/app/index.html`** in a browser.
 
@@ -57,7 +60,7 @@ This preview awaits native Windows testing and has no Deskling publisher signatu
 
 ### macOS
 
-1. Requires **macOS 13 or later**. Check **Apple menu → About This Mac** and download the [Apple silicon (M series) ZIP](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.2-beta.1/Deskling-0.1.2-beta.1-macos-arm64.zip) or [Intel ZIP](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.2-beta.1/Deskling-0.1.2-beta.1-macos-x64.zip). [Checksums](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.2-beta.1/SHA256SUMS-macos.txt)
+1. Requires **macOS 13 or later**. Check **Apple menu → About This Mac** and download the [Apple silicon (M series) ZIP](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.3-beta.1/Deskling-0.1.3-beta.1-macos-arm64.zip) or [Intel ZIP](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.3-beta.1/Deskling-0.1.3-beta.1-macos-x64.zip). [Checksums](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.3-beta.1/SHA256SUMS-macos.txt)
 2. Unzip and double-click **`Deskling.app`**. No Node.js installation is needed. Right-click Milk Bean near the bottom right of your main screen and try **Switch pet**.
 3. To use the studio, right-click the app in Finder, choose **Show Package Contents** and open `Contents/Resources/app/index.html` in a browser. Leave the bundle intact.
 

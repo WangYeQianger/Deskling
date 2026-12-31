@@ -15,6 +15,7 @@
  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 4 13C-2 6 7 0 12 7C17 0 26 6 20 13Z"/></symbol>
  <symbol id="turn" viewBox="0 0 24 24"><path d="M7 9 3 5m4 4L3 13M3 9h12a6 6 0 0 1 0 12h-3" transform="translate(0 -1)"/></symbol>
  <symbol id="moon" viewBox="0 0 24 24"><path d="M11 3a9 9 0 1 0 10 11A8 8 0 0 1 11 3Z"/></symbol>
+ <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8L20 9h-7Z"/></symbol>
  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 15q-1 0-1-2V6q0-3 3-3h7q2 0 2 1"/></symbol>
  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M3 14v4q0 3 3 3h12q3 0 3-3v-4"/></symbol>
  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v2q0 3 3 3h12q3 0 3-3v-2"/></symbol>
@@ -47,6 +48,7 @@
    <button id="petting"><svg><use href="#heart"/></svg><span data-label="pat"></span></button>
    <button id="spin"><svg><use href="#turn"/></svg><span data-label="turn"></span></button>
    <button id="sleep"><svg><use href="#moon"/></svg><span data-label="sleep"></span></button>
+   <button id="volt" hidden><svg aria-hidden="true"><use href="#bolt"/></svg><span data-label="volt"></span><small data-label="flashes"></small></button>
   </div>
  </section>
  <section class="maker">
@@ -78,12 +80,15 @@
  </div>
 </dialog>
 <div id="message" role="status" hidden></div>
+<button id="stop-volt" data-label="stopVolt" type="button"></button>
 <script src="renderer.js"></script>
 <script src="kit.js"></script>
 <script src="profile.js"></script>
 <script src="pet.js"></script>
 <script src="characters/pikachu.js"></script>
 <script src="characters/lamb.js"></script>
+<script src="effects/glass.js"></script>
+<script src="effects/volt.js"></script>
 <script src="play.js"></script>
 <script src="studio.js"></script>
 </body>

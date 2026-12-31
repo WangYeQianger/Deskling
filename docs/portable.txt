@@ -8,6 +8,11 @@ Deskling · Windows 免安装版 / Windows portable
    把回复粘贴到“导入 JSON”，预览后导出 my-pet.json。
 4. 在桌宠上右键，选“导入 JSON…”打开该文件。请保留原件，下一次导入会替换当前自定义形象。
 
+仅大侦探皮卡丘可手动触发“十万伏特 · 击碎屏幕（含闪光）”。
+在桌面版右键选这项，移开鼠标约 100 点可中断，桌宠有焦点时也可按 Esc。
+在浏览器里点“十万伏特”，再点击页面或按 Esc 可中断。
+裂纹是临时特效，约 4.6 秒后消失。开启系统减少动态效果时会简化播放。
+
 不需要安装 Node.js。偏好和自定义形象保存在当前用户的 %APPDATA%\Deskling-Community 目录。
 若系统阻止启动，请保留安全设置，先试浏览器预览。反馈问题时请注明 Windows 版本、处理器和显示缩放比例。
 Deskling 与第三方角色的权利人无官方关联。MIT 许可仅适用于代码，不授予第三方角色形象或商标的使用权。
@@ -20,6 +25,12 @@ Deskling 与第三方角色的权利人无官方关联。MIT 许可仅适用于�
    Paste the reply into Import JSON, preview your pet and export my-pet.json.
 4. Right-click your desktop pet and choose Import JSON… to open the file.
    Keep your JSON files. A new import replaces the previous custom pet.
+
+Only Detective Pikachu can use Thunderbolt. It contains flashes and runs only on request.
+On desktop, right-click and choose Thunderbolt · Crack screen (flashes).
+Move the pointer about 100 points to stop it, or press Esc while the pet has focus.
+In the browser, choose Thunderbolt. Click the page or press Esc to stop it.
+The overlay clears after about 4.6 seconds. Reduce Motion simplifies the effect.
 
 No Node.js installation required. Settings and the current profile are stored in %APPDATA%\Deskling-Community.
 If Windows blocks startup, keep system protections on and try the browser preview.

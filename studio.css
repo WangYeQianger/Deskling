@@ -40,6 +40,19 @@ i{position:absolute;top:16%;left:70%;font:700 1.5em/1 system-ui;color:#2e665b;po
 .actions button{border-color:transparent;box-shadow:0 2px 0 #1a513c0e}
 #petting{background:var(--accent)}
 #petting svg{fill:#ffedb7}
+#volt{background:var(--ink);color:#fff9df;gap:6px}
+#volt:hover{background:var(--green)}
+#volt svg{fill:var(--accent);stroke:var(--accent)}
+#volt small{font-size:10px;color:#ffe4a2;letter-spacing:.02em}
+.actions:has(#volt:not([hidden])){container-type:inline-size}
+@container (width < 490px){
+ .actions:has(#volt:not([hidden])) button{flex:0 1 47%;padding:10px 3px;gap:4px}
+}
+@container (width < 350px){
+ #volt{display:grid;grid-template-columns:auto auto;gap:0 5px;padding:5px}
+ #volt svg{grid-row:span 2}
+ #volt small{grid-column:2}
+}
 .maker{align-self:center;padding:clamp(28px,4vw,55px)}
 .eyebrow{font-size:12px;font-weight:700;color:var(--green);gap:6px;letter-spacing:.10em;text-transform:uppercase}
 h2{margin:12px 0 26px;font-size:clamp(26px,2.7vw,36px);letter-spacing:-.04em;line-height:1.2;text-wrap:balance}
@@ -70,3 +83,13 @@ dialog .imports{justify-content:space-between}
 .desktop :is(header,footer,.maker,.topbar,.views,.actions){display:none}
 .desktop .studio:before{display:none}
 .desktop #message,.desktop #problem{font-size:12px;padding:8px}
+/* Move the 3D stage between two effect layers, outside the studio's clipping box. */
+#stop-volt{display:none}
+.volting{overflow:hidden;overscroll-behavior:none;touch-action:none;cursor:pointer}
+.volting > :is(header,main,footer,#message){visibility:hidden}
+html:not(.desktop) .volting{background:#16293d}
+html:not(.desktop) .volting #stop-volt{display:block;position:fixed;right:16px;top:16px;z-index:7;background:#122339ba;border:1px solid #ffffff55;color:white;font-size:13px;padding:10px 14px;border-radius:24px}
+.volting > :is(.volt-back,.volt-front,#stage){position:fixed;inset:0;pointer-events:none}
+.volting > .volt-back{z-index:4}
+.volting > #stage{z-index:5;right:auto;bottom:auto;translate:none}
+.volting > .volt-front{z-index:6}

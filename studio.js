@@ -9,6 +9,7 @@
     zh:{
       calico:'三花猫', corgi:'柯基', lop:'垂耳兔',
       pikachu:'大侦探皮卡丘', lamb:'懒羊羊',
+      volt:'十万伏特', flashes:'含闪光', stopVolt:'点击或按 Esc 停止',
       language:'English', size:'桌面尺寸', switch:'切换形象', live:'互动', front:'正面',
       side:'朝右', back:'背面', other:'朝左', pat:'摸摸头', turn:'转个圈', sleep:'睡一觉', wake:'叫醒它',
       diy:'造型工坊', heading:'用照片做一只桌宠', photos:'选几张宠物照片',
@@ -25,6 +26,7 @@
     en:{
       calico:'Calico cat', corgi:'Corgi', lop:'Lop rabbit',
       pikachu:'Detective Pikachu', lamb:'Lazy Goat',
+      volt:'Thunderbolt', flashes:'Flashes', stopVolt:'Click or press Esc to stop',
       language:'简体中文', size:'Desktop size', switch:'Switch pet', live:'Live', front:'Front',
       side:'Face right', back:'Back', other:'Face left', pat:'Pet', turn:'Spin', sleep:'Sleep', wake:'Wake up',
       diy:'Pet studio', heading:'From photos to a pet', photos:'Pick a few photos',
@@ -105,6 +107,7 @@
     $('canvas').setAttribute('aria-label', selected)
     document.title = 'Deskling · ' + selected
     $('#save').hidden = current !== 'custom' && !Object.hasOwn(profiles, current)
+    $('#volt').hidden = !!host || current !== 'pikachu'
     host?.setCharacter(current, name || '', custom?.name || '')
   }
   function translate() {

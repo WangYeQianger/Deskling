@@ -13,6 +13,62 @@ function createPlayer(pet, onSleep, onError) {
   let grip, drag = false, drop = -5000, offsetX = 0, offsetY = 0, sway = 0
   let targetX = 0, targetY = 0, lookX = 0, lookY = 0, stroke = null
   let sleep = 0, held = 0, last = -100, nextBlink = now() + 3500, settled = false
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  let volt = null, compactVolt = false
+  function finishVolt() {
+    if (!volt) return
+    const scene = volt
+    volt = null
+    try {
+      scene.fx?.dispose()
+    } finally {
+      // Put the original WebGL canvas back, including any studio drag offset.
+      space.prepend(stage)
+      lastTouch = now()
+      last = -100
+      settled = false
+      if (host) host.endVolt()
+      else $('#volt').focus({ preventScroll: true })
+    }
+  }
+  function startVolt(home) {
+    if (!home) return finishVolt()
+    if (volt) return
+    if (!pet.volt || grip || failed || canvas.getContext('webgl2')?.isContextLost()) {
+      host?.endVolt()
+      return
+    }
+    volt = { home: { ...home, reduced: motion.matches, compact: compactVolt }, nap: sleep }
+    rest(false)
+    sleep = sway = held = 0
+    happyAt = spinAt = drop = -5000
+    stroke = null
+    $('#love').hidden = true
+  }
+  if (host) {
+    // Desktop playback can only start from the native menu.
+    host.onVolt(startVolt)
+  } else {
+    $('#volt').onclick = () => {
+      const r = stage.getBoundingClientRect()
+      startVolt({ x: r.x + r.width/2, y: r.y + r.height/2, size: r.width })
+    }
+    const cancel = event => {
+      if (!volt) return
+      event.preventDefault()
+      event.stopPropagation()
+      finishVolt()
+    }
+    window.addEventListener('click', cancel, true)
+    window.addEventListener('keydown', event => {
+      if (event.key === 'Escape') cancel(event)
+    })
+    window.addEventListener('resize', finishVolt)
+    document.addEventListener('visibilitychange', () => { if (document.hidden) finishVolt() })
+  }
+  motion.addEventListener('change', finishVolt)
+  window.addEventListener('pagehide', finishVolt)
+  canvas.addEventListener('webglcontextlost', finishVolt)
   function rest(value) {
     sleeping = value
     lastTouch = now()
@@ -44,6 +100,7 @@ function createPlayer(pet, onSleep, onError) {
     stage.style.translate = ''
   }
   function choose(next) {
+    finishVolt()
     pet = next
     failed = false
     happyAt = drop = -5000
@@ -54,7 +111,7 @@ function createPlayer(pet, onSleep, onError) {
     camera('live')
   }
   function pointer(x, y) {
-    if (grip) return
+    if (grip || volt) return
     const rect = canvas.getBoundingClientRect()
     const u = ((x - rect.left) / rect.width - .5) * 170
     const v = (.5 - (y - rect.top) / rect.height) * 170
@@ -74,7 +131,7 @@ function createPlayer(pet, onSleep, onError) {
     window.addEventListener('pointermove', e => pointer(e.clientX,e.clientY))
   }
   stage.onpointerdown = e => {
-    if (e.button !== 0 || grip) return
+    if (e.button !== 0 || grip || volt) return
     stage.setPointerCapture(e.pointerId)
     grip = {x:e.screenX,y:e.screenY,id:e.pointerId}
     rest(false)
@@ -105,6 +162,25 @@ function createPlayer(pet, onSleep, onError) {
   }
   const ease = x => { x = Math.max(0, Math.min(1,x)); return x*x*(3-2*x) }
   function tick(t) {
+    if (volt) {
+      try {
+        // The native resize must reach the renderer before measuring the scene.
+        if (!volt.fx) {
+          document.body.append(stage)
+          volt.fx = createVolt(stage, canvas, volt.home, volt.nap, pet)
+          volt.since = t
+          if (!host) $('#stop-volt').focus({ preventScroll: true })
+        }
+        if (t === volt.since || t-last >= 30) {
+          last = t
+          if (!volt.fx.draw(t-volt.since, paint)) finishVolt()
+        }
+      } catch (error) {
+        finishVolt()
+        onError(error.message)
+      }
+      if (volt) return requestAnimationFrame(tick)
+    }
     const dt = t-last
     if (failed) return requestAnimationFrame(tick)
     if (dt < (drag || t-spinAt<1800 || t-drop<550 ? 22 : 49)) return requestAnimationFrame(tick)
@@ -136,6 +212,7 @@ function createPlayer(pet, onSleep, onError) {
     settled = quiet
     $('#love').hidden = happy < .15
     try {
+      const started = now()
       paint(pet.model, {
         sleep, breath, happy, held, blink, lookX:lookX*awake, lookY:lookY*awake,
         yaw:fixed ?? (lookX*.30*awake + turn*Math.PI*2), pitch:lookY*.115*awake,
@@ -143,6 +220,8 @@ function createPlayer(pet, onSleep, onError) {
         up:held*17+4*Math.sin(turn*Math.PI),
         step:Math.sin(t*.009), squash:Math.exp(-(((t-drop-160)/78)**2))
       })
+      // Reuse the existing coat mesh on machines that struggle with the small model.
+      if (pet.volt && now()-started > 120) compactVolt = true
     } catch(error) {
       failed = true
       onError(error.message)

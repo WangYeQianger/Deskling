@@ -1,7 +1,7 @@
 {
   "name": "deskling",
   "productName": "Deskling",
-  "version": "0.1.2-beta.1",
+  "version": "0.1.3-beta.1",
   "description": "A tiny 3D desktop companion you can customize with your own AI.",
   "license": "MIT",
   "private": true,

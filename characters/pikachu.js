@@ -71,8 +71,8 @@ const createPikachu = () => {
   }
   const face=canvas(30,25,1024)
   let expression
-  function paintFace(smile,blink){
-    const key=[Math.round(smile*20),Math.round(blink*11)].join()
+  function paintFace(smile,blink,focus){
+    const key=[Math.round(smile*20),Math.round(blink*11),Math.round(focus*10)].join()
     if(expression===key)return face.canvas
     expression=key;face.canvas.paintVersion++
     face.clearRect(-30,-25,60,50)
@@ -85,6 +85,11 @@ const createPikachu = () => {
       spot(face,21.55*a,-6.75,5.6,5.32,smile>.4?'#ef513b':'#e55749')
       spot(face,12.69*a,1.53,6.94,6.02-3.8*blink,'#824f24')
       if(blink<.74)spot(face,12.74*a,2.37,6.15,5.05-3.4*blink,'#532d20')
+      if(focus>.05){
+        face.save();face.scale(a,1);face.globalAlpha=focus
+        line(face,'M6.5 5.7 Q11.6 8.7 17 8.55','#9e5219',1.08)
+        face.restore()
+      }
       if(blink>.74){
         face.save();face.scale(a,1)
         line(face,'M7.94 1.95 Q12.64 -1.25 17.43 2.03','#493027',.71)
@@ -175,7 +180,7 @@ const createPikachu = () => {
   tailDye.fillStyle=stain;tailDye.fillRect(-1,-1,2,2)
 
   function model({part,group},p){
-    const {breath,held,happy,lookX,lookY,step,squash,blink}=p
+    const {breath,held,happy,lookX,lookY,step,squash,blink,wind=0,blast=0}=p
     // Crouch belly-down first. Fold in the paws before the chin settles.
     const rest=p.sleep*(1-smooth(held/.86))
     const s=smooth(rest),fold=smooth(rest/.84),settle=smooth((rest-.32)/.68)
@@ -183,29 +188,32 @@ const createPikachu = () => {
     const joy=happy*(1-s)*(1-held),close=Math.max(blink,smooth(2.12*rest),joy)
     const mix=(v,w,t=s)=>v.map((k,i)=>lerp(k,w[i],t))
     const coat=(strands,fur,extras)=>({strands,fur,...extras})
-    const headY=lerp(16.85+2.23*joy-1.92*held-4*squash,-36.6,s)+.43*breath-1.92*sin(PI*s)
+    const headY=lerp(16.85+2.23*joy-1.92*held-4*squash,-36.6,s)+.43*breath-1.92*sin(PI*s)+1.9*blast
     const head=group([-22.8*fold+9*tuck,headY,5.55+13.2*s],{
       rz:-.155*lookX+.05*joy+.087*settle+.09*sin(PI*fold),
-      rx:.075*lookY-.105*joy+.246*settle+.1*sin(PI*s),ry:.061*lookX-.324*fold
+      rx:.075*lookY-.105*joy+.246*settle+.1*sin(PI*s)+.145*wind-.14*blast,ry:.061*lookX-.324*fold
     })
     const bodyY=lerp(-26.12-2.12*held-2.42*squash,-39.9,fold)+1.13*breath+2.4*sin(PI*fold)
-    const faceMap=paintFace(joy,close)
+    // Project both sparks from the animated head, including its rotation.
+    if(p.cheeks)for(const a of [-1,1])p.cheeks.push(head.project([21.55*a,-6.75,18.5]))
+    const faceMap=paintFace(Math.max(joy,blast),close,Math.max(wind,blast))
     head(gold,[0,0,0],faceSize,coat(132000,1.92,{geometry:skull,paint:faceMap,shadow:23.2}))
     const torso=mix([30.8+2*squash,32.6+held-2.1*squash,26.43],[27.4+.8*breath,42.5,23.74+1.31*breath],fold)
     part(gold,[14.2*fold,bodyY,-1.11-3.5*fold],torso,
       coat(97000,3.69,{geometry:chest,paint:bib.canvas,panorama:true,shadow:21.8,
         rz:.087*fold,ry:-1.03*fold,rx:1.57*fold}))
 
-    head('#756856',[0,19.53,7.75],[15.56,12.52,15.2],{geometry:cap,tweed:1,rx:.048,shadow:10.4})
-    head('#675b4f',[0,19.38,15.73],[15.69,3.45,11.16],{geometry:brim,tweed:-1,shadow:4.6})
-    head('#604731',[0,31.92,7.18],[1.68,.49,1.6],{tweed:-1,shadow:.5})
+    const lift=p.hatLift||0
+    head('#756856',[0,19.53+lift,7.75],[15.56,12.52,15.2],{geometry:cap,tweed:1,rx:.048,shadow:10.4})
+    head('#675b4f',[0,19.38+lift,15.73],[15.69,3.45,11.16],{geometry:brim,tweed:-1,shadow:4.6})
+    head('#604731',[0,31.92+lift,7.18],[1.68,.49,1.6],{tweed:-1,shadow:.5})
 
     // Sweep the tip around the outside of the haunch while keeping the base inside it.
     const root=spline([[-1,-1,-22],[4,-8,-39],[31,-20,-40],[63,-35,-20],[82,-50,9],[71.4,-60.19,31.11]],fold)
     root[0]-=3*held+9*tuck
     root[1]+=.22*breath
     const tailRoot=group(root,{
-      rz:lerp(.14*lookY+.074*lookX+.16*joy-.23*held,-.181,fold),
+      rz:lerp(.14*lookY+.074*lookX+.16*joy-.23*held-.18*wind+.31*blast,-.181,fold),
       ry:lerp(.12+.14*joy,-3.419,fold),rx:-1.65*fold})
     tailRoot(gold,[0,0,0],mix([67,48,16],[57.17,42.24,15.52],fold),
       coat(61500,5.14-1.2*fold,{geometry:tail,bend:44.08*fold,comb:[1,.3,.1],paint:tailDye.canvas,wrap:true,shadow:0}))
@@ -214,6 +222,7 @@ const createPikachu = () => {
       const left=a<0
       const earTilt=lerp(left ? .335 : 1.39,left ? 1.37 : 1.84,fold)
         +.11*a*lookX+.115*lookY+joy*(left ? .37 : -.41)+held*(.25+.10*step*a)+.022*breath
+        +wind*(left ? 1.12 : .32)+blast*(left ? .19 : -.71)
       const length=lerp(left?15.18:18.26,left?15.5:16.2,fold)-1.3*held
       const tipX=a*(16.71+length*sin(earTilt)),tipY=15.54+length*cos(earTilt)
       head(gold,[tipX,tipY,-2.45],[5.92,length*.966,4.48],coat(15000,2.14,
@@ -226,10 +235,12 @@ const createPikachu = () => {
       // Both wrists bend forward. Only the little toes show under the chin.
       const paw=mix([a*(13.23-.75*joy),-20.51+6.34*joy-3.17*held,21.52+4*joy],
         left?[-32.8,-55.03,19.88]:[-13.45,-55.03,24.71],s)
-      paw[1]+=5.6*sin(PI*s)
+      paw[0]+=a*(2.45*wind+15.3*blast)
+      paw[1]+=5.6*sin(PI*s)+8.3*wind+13.7*blast
+      paw[2]+=6*wind-6.4*blast
       const arm=group(paw,{
-        rz:lerp(a*(-.481-.19*joy+.396*held),-.04,fold),
-        rx:lerp(-.35-.73*joy+.093*step*held,-1.05,fold),
+        rz:lerp(a*(-.481-.19*joy+.396*held-.42*wind+2.64*blast),-.04,fold),
+        rx:lerp(-.35-.73*joy+.093*step*held-1.43*wind+.27*blast,-1.05,fold),
         ry:(left ? -.41 : -.51)*fold})
       arm(gold,[0,0,0],mix([7.24,15.79,7.25],[8.35,15.56,6.42],fold),
         coat(21400,2.16,{geometry:armShape,bend:-a*1.42,shadow:6.47}))
@@ -260,5 +271,5 @@ const createPikachu = () => {
       }
     }
   }
-  return {name:'大侦探皮卡丘',head:[0,30,27,15],sleepyHead:[-28,-22,26,19],dream:[-8,13],sleepMs:930,model}
+  return {name:'大侦探皮卡丘',volt:true,head:[0,30,27,15],sleepyHead:[-28,-22,26,19],dream:[-8,13],sleepMs:930,model}
 }

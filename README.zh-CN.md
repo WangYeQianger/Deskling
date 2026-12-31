@@ -12,10 +12,13 @@
 
 默认桌宠是**小奶豆**。想换成**大侦探皮卡丘**或**懒羊羊**，在桌面上右键点小奶豆，选「切换形象」，在浏览器里点左上角的名字。网页版和 Mac、Windows 免安装版都有七个内置形象。
 
-<details>
-<summary>展开看皮卡丘的「十万伏特」和屏幕裂纹效果（仅演示，含闪光）</summary>
+**「十万伏特」含闪光**，仅在选中大侦探皮卡丘后可用，需要手动播放。闪电击中画面时，裂纹从落点向四周扩散。裂纹是临时叠加的画面，约 4.6 秒后消失，皮卡丘回到原位。系统开启减少动态效果时会播放简化版。
 
-这段特效来自定制版。当前版本已内置大侦探皮卡丘，未包含放电和屏幕裂纹功能。
+- **桌面版**右键点皮卡丘，选「十万伏特 · 击碎屏幕（含闪光）」。想提前结束，移开鼠标约 100 点，或在桌宠有焦点时按 **Esc**。
+- **网页版**点「十万伏特」。再次点击页面或按 **Esc** 可结束。
+
+<details>
+<summary>展开看「十万伏特」击碎屏幕（含闪光）</summary>
 
 ![皮卡丘从两颊蓄电，闪电击中画面右侧，裂纹扩散后逐渐消失](docs/media/thunderbolt.webp)
 
@@ -49,7 +52,7 @@
 
 ### Windows
 
-1. 下载 [Intel / AMD x64 免安装包](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.2-beta.1/Deskling-0.1.2-beta.1-windows-x64.zip) 或 [ARM64 免安装包](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.2-beta.1/Deskling-0.1.2-beta.1-windows-arm64.zip)。在「设置 → 系统 → 关于」查看系统类型。[版本说明与校验值](docs/start.md#windows)
+1. 下载 [Intel / AMD x64 免安装包](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.3-beta.1/Deskling-0.1.3-beta.1-windows-x64.zip) 或 [ARM64 免安装包](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.3-beta.1/Deskling-0.1.3-beta.1-windows-arm64.zip)。在「设置 → 系统 → 关于」查看系统类型。[版本说明与校验值](docs/start.md#windows)
 2. 右键 ZIP，选「全部解压」，进入 `Deskling` 文件夹，双击 **`Deskling.exe`**。请保留整个文件夹，无需安装 Node.js。
 3. 小奶豆会出现在主屏幕右下角。右键可切换形象。想用自己的照片做造型，用浏览器打开包内 **`resources/app/index.html`** 即可。
 
@@ -57,7 +60,7 @@
 
 ### macOS
 
-1. 需要 **macOS 13 或更高版本**。在左上角苹果菜单的「关于本机」里查看芯片，下载 [Apple 芯片版（M 系列）](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.2-beta.1/Deskling-0.1.2-beta.1-macos-arm64.zip) 或 [Intel 版](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.2-beta.1/Deskling-0.1.2-beta.1-macos-x64.zip)。[校验值](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.2-beta.1/SHA256SUMS-macos.txt)
+1. 需要 **macOS 13 或更高版本**。在左上角苹果菜单的「关于本机」里查看芯片，下载 [Apple 芯片版（M 系列）](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.3-beta.1/Deskling-0.1.3-beta.1-macos-arm64.zip) 或 [Intel 版](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.3-beta.1/Deskling-0.1.3-beta.1-macos-x64.zip)。[校验值](https://github.com/WangYeQianger/Deskling/releases/download/v0.1.3-beta.1/SHA256SUMS-macos.txt)
 2. 解压后双击 **`Deskling.app`**，无需安装 Node.js。小奶豆会出现在主屏幕右下角。右键点它，选「切换形象」。
 3. 想用造型工坊，在访达里右键点 App，选「显示包内容」，用浏览器打开 `Contents/Resources/app/index.html`。请保持包内文件不变。
 

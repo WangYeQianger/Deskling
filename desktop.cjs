@@ -56,10 +56,10 @@ app.whenReady().then(() => {
   page.session.setPermissionRequestHandler((_, __, respond) => respond(false))
   page.session.setPermissionCheckHandler(() => false)
 
-  let importing = false
+  let importing = false, volt = null, sequence = 0
   const importLabel = zh ? '导入 JSON…' : 'Import JSON…'
   async function importProfile() {
-    if (importing) return
+    if (importing || volt) return
     importing = true
     try {
       const result = await dialog.showOpenDialog(win, {
@@ -100,12 +100,13 @@ app.whenReady().then(() => {
     if (event.senderFrame !== page.mainFrame || !Object.hasOwn(names, id)) return
     const custom = clean(customName)
     if (id === 'custom' && !custom) return
+    if (volt && id !== 'pikachu') finishVolt()
     names.pet = clean(petName) || fallbackName
     names.custom = custom
     current = id
   })
   page.on('context-menu', () => {
-    if (importing) return
+    if (importing || volt) return
     const submenu = Object.entries(names).filter(([, name]) => name).map(([id, name]) => ({
       label: name.replaceAll('&', '&&'), type: 'radio', checked: id === current,
       click: () => { if (id !== current) page.send('choose-character', id) }
@@ -116,20 +117,86 @@ app.whenReady().then(() => {
       { type: 'separator' },
       { id: 'spin', label: zh ? '转个圈' : 'Spin', click: () => page.send('spin') },
       { id: 'sleep', label: zh ? '睡觉 / 醒来' : 'Sleep / wake', click: () => page.send('toggle-sleep') },
+      ...(current === 'pikachu' ? [{
+        id: 'volt', label: zh ? '十万伏特 · 击碎屏幕（含闪光）' : 'Thunderbolt · Crack screen (flashes)',
+        click: startVolt
+      }] : []),
       { type: 'separator' },
       { id: 'reload', label: zh ? '重新加载' : 'Reload', click: loadStudio },
       { id: 'quit', label: zh ? '退出 Deskling' : 'Quit Deskling', click: () => app.quit() }
     ]).popup({ window: win })
   })
-  page.on('before-input-event', (_, key) => {
-    if (!importing && key.type === 'keyDown' && key.key === 'Escape' && !key.isAutoRepeat) app.quit()
+  page.on('before-input-event', (event, key) => {
+    if (importing || key.type !== 'keyDown' || key.key !== 'Escape' || key.isAutoRepeat) return
+    if (!volt) return app.quit()
+    event.preventDefault()
+    finishVolt()
   })
 
   // All coordinates are display points. Clamp dragging against the display
   // under the cursor, including displays to the left of the primary one.
   let drag = null, last, ignoring = false
+  function ignore(value) {
+    if (value === ignoring) return
+    win.setIgnoreMouseEvents(value)
+    ignoring = value
+  }
+
+  // Only the native menu can expand the window. The renderer can only
+  // acknowledge completion of its own playback, never supply window bounds.
+  function startVolt() {
+    if (current !== 'pikachu' || importing || drag || volt || win.isDestroyed()) return
+    const home = win.getBounds()
+    const { workArea } = screen.getDisplayMatching(home)
+    const id = ++sequence
+    volt = { id, home, ignoring, origin: screen.getCursorScreenPoint(),
+      timeout: setTimeout(() => { if (volt?.id === id) finishVolt() }, 7000) }
+    try {
+      ignore(true)
+      win.setBounds(workArea)
+      const bounds = win.getBounds()
+      page.send('volt', {
+        x: home.x + home.width / 2 - bounds.x,
+        y: home.y + home.height / 2 - bounds.y,
+        size: home.height
+      }, id)
+    } catch {
+      finishVolt()
+    }
+  }
+  function finishVolt(notify = true) {
+    if (!volt) return
+    const state = volt
+    volt = null
+    clearTimeout(state.timeout)
+    if (win.isDestroyed()) return
+    win.setBounds(state.home)
+    ignore(state.ignoring)
+    last = null
+    if (notify && !page.isDestroyed() && !page.isCrashed()) page.send('volt', null)
+  }
+  page.ipc.on('end-volt', (event, id) => {
+    if (event.senderFrame === page.mainFrame && volt?.id === id) finishVolt(false)
+  })
+  function displayChanged() {
+    if (!volt) return
+    // A removed display may leave the old position completely off screen.
+    const { home } = volt
+    const area = screen.getDisplayMatching(home).workArea
+    home.x = Math.max(area.x, Math.min(home.x, area.x + area.width - home.width))
+    home.y = Math.max(area.y, Math.min(home.y, area.y + area.height - home.height))
+    finishVolt()
+  }
+  screen.on('display-removed', displayChanged)
+  screen.on('display-metrics-changed', displayChanged)
+  win.on('unresponsive', () => finishVolt())
+  page.on('render-process-gone', () => {
+    if (!volt) return
+    finishVolt(false)
+    if (!page.isDestroyed()) page.reload()
+  })
   page.ipc.on('drag-start', event => {
-    if (importing || event.senderFrame !== page.mainFrame) return
+    if (importing || volt || event.senderFrame !== page.mainFrame) return
     const p = screen.getCursorScreenPoint()
     const [x, y] = win.getPosition()
     drag = { x: p.x - x, y: p.y - y }
@@ -137,11 +204,19 @@ app.whenReady().then(() => {
   function release() { drag = null; last = null }
   page.ipc.on('drag-end', event => { if (event.senderFrame === page.mainFrame) release() })
   win.on('blur', release)
-  page.on('did-start-loading', release)
+  page.on('did-start-loading', () => {
+    finishVolt(false)
+    current = 'pet'
+    release()
+  })
   page.on('did-finish-load', release)
   function follow() {
     if (importing) return
     const p = screen.getCursorScreenPoint()
+    if (volt) {
+      if (Math.hypot(p.x - volt.origin.x, p.y - volt.origin.y) >= 100) finishVolt()
+      return
+    }
     if (last && p.x === last.x && p.y === last.y) return
     last = p
     if (drag) {
@@ -153,15 +228,16 @@ app.whenReady().then(() => {
     }
     const [left, top] = win.getPosition()
     const x = p.x - left, y = p.y - top
-    const outside = Math.hypot(x - size / 2, y - size / 2) > 82
-    if (outside !== ignoring) {
-      win.setIgnoreMouseEvents(outside)
-      ignoring = outside
-    }
+    ignore(Math.hypot(x - size / 2, y - size / 2) > 82)
     page.send('pointer', x, y)
   }
   const timer = setInterval(follow, 32)
-  win.on('closed', () => clearInterval(timer))
+  win.on('closed', () => {
+    clearInterval(timer)
+    clearTimeout(volt?.timeout)
+    screen.off('display-removed', displayChanged)
+    screen.off('display-metrics-changed', displayChanged)
+  })
   win.once('ready-to-show', () => win.showInactive())
   loadStudio()
 })

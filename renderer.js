@@ -76,6 +76,7 @@ function createRenderer(canvas) {
  uniform sampler2D decal;
  uniform int material;
  uniform float fiber,weave;
+ uniform float charge;
  uniform vec2 gaze;
  in vec2 strand;
  float sat(float x){return clamp(x,0.,1.);}
@@ -184,6 +185,11 @@ function createRenderer(canvas) {
      lit+=vec3(.70,.93,1.)*sideLight*(.276+.73*edge);
      lit+=vec3(1.,.752,.588)*otherLight*(.38+.76*edge);
      lit+=vec3(.080,.066,.058)*edge*fuzz;
+     if(charge>0.){
+       // Warm light from the cheek sparks and a backlit rim on the fur.
+       float under=sat(-.73*n.y+.15*n.z);
+       lit+=charge*(.13+.18*under+.62*edge)*vec3(1.,.65,.085);
+     }
      if(fiber>0.){
        float variation=.756+.321*strand.x+.123*strand.y;
        lit*=variation;
@@ -244,7 +250,7 @@ function createRenderer(canvas) {
  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
  gl.useProgram(program)
  const loc={}
- for(const name of ['part','radius','center','taper','basis','volumes','color','gloss','opacity','shape','style','stroke','arc','material','fiber','comb','gaze','weave'])loc[name]=gl.getUniformLocation(program,name)
+ for(const name of ['part','radius','center','taper','basis','volumes','color','gloss','opacity','shape','style','stroke','arc','material','fiber','comb','gaze','weave','charge'])loc[name]=gl.getUniformLocation(program,name)
  function newTexture(){
   const texture=gl.createTexture()
   gl.bindTexture(gl.TEXTURE_2D,texture)
@@ -419,6 +425,7 @@ function createRenderer(canvas) {
  // Local units are centred in a 170 x 170 square. +Y points up, +Z forward.
  return function paint(model,state){
   gl.viewport(0,0,canvas.width,canvas.height)
+  gl.uniform1f(loc.charge,state.charge||0)
   const {yaw,pitch,tilt,up,held,roll=0,ground=-64}=state
   const floor=Z(-roll)
   const root=compose(Z(tilt-roll),compose(Y(yaw),X(pitch)))

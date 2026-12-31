@@ -30,6 +30,7 @@ app.whenReady().then(() => {
 app.once('browser-window-created', (_, win) => {
   win.showInactive = () => {}
   const page = win.webContents
+  page.setBackgroundThrottling(false)
   console.log('Created test window')
   page.on('did-fail-load', (_, code, reason) => fail('Failed to load ' + code + ' ' + reason))
   page.on('console-message', e => { if (e.level === 'error') console.error(e.message) })
@@ -105,12 +106,40 @@ app.once('browser-window-created', (_, win) => {
     await reloadAs('Toast')
     const zh = app.getLocale().startsWith('zh')
     const studioZh = await run("document.documentElement.lang.startsWith('zh')")
+    async function thunderbolt() {
+      const bounds = win.getBounds()
+      const start = async () => {
+        // Keep the entire animation in this hidden test window.
+        assert.equal(win.isVisible(), false)
+        open().find(item => item.id === 'volt').click()
+        await until("document.querySelector('body.volting > .volt-front') && !!document.querySelector('body > #stage')")
+        assert.deepEqual(win.getBounds(), screen.getDisplayMatching(bounds).workArea)
+      }
+      const restored = async () => {
+        await until("!document.querySelector('body > canvas') && document.querySelector('#space > #stage canvas')?.width === 400")
+        assert.deepEqual(win.getBounds(), bounds)
+        assert.ok(await run("document.querySelector('#problem').hidden"))
+        assert.equal(win.isVisible(), false)
+      }
+      await start()
+      point.x += 120
+      await restored()
+      point.x -= 120
+      await wait(100)
+      await start()
+      // Allow the complete animation to finish, well before the host watchdog.
+      await wait(1200)
+      await restored()
+      console.log('Restored position and controls after interrupted and complete Thunderbolt')
+    }
     for (const [id, enName, zhName] of [['pikachu', 'Detective Pikachu', '大侦探皮卡丘'],
                                        ['lamb', 'Lazy Goat', '懒羊羊']]) {
       const name = zh ? zhName : enName
       petItem(name).click()
       await until(`document.querySelector('#character').value === '${id}'`)
       assert.ok(await run("document.querySelector('#save').hidden"))
+      if (id === 'pikachu') await thunderbolt()
+      else assert.equal(open().some(item => item.id === 'volt'), false)
       await sleepAndSpin()
       await reloadAs(studioZh ? zhName : enName)
       assert.equal(await run("document.querySelector('#character').value"), id)

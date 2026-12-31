@@ -27,6 +27,8 @@ async function shell(locale = 'en-US') {
       setPermissionCheckHandler(fn) { state.check = fn }
     },
     setWindowOpenHandler(fn) { state.popup = fn },
+    isDestroyed: () => false, isCrashed: () => false,
+    reload() { state.reloaded = true },
     send(channel, ...args) {
       state.messages.push([channel, ...args])
       ipc.emit(channel, { sender: page }, ...args)
@@ -40,7 +42,12 @@ async function shell(locale = 'en-US') {
       state.win = this
       state.options = options
       this.webContents = page
-      this.setPosition(options.x, options.y)
+      this.setBounds(options)
+    }
+    getBounds() { return { x: state.position[0], y: state.position[1], ...state.size } }
+    setBounds({x, y, width, height}) {
+      state.size = {width, height}
+      this.setPosition(x, y)
     }
     getPosition() { return state.position }
     setPosition(x, y) { state.position = [x, y] }
@@ -53,16 +60,18 @@ async function shell(locale = 'en-US') {
     app, BrowserWindow, ipcRenderer: ipc,
     contextBridge: { exposeInMainWorld(key, value) { state[key] = value } },
     Menu: { buildFromTemplate(template) { return { popup() { state.menu = template } } } },
-    screen: {
+    screen: Object.assign(new EventEmitter(), {
       getPrimaryDisplay: () => ({ workArea: { x: 0, y: 0, width: 900, height: 700 } }),
       getDisplayNearestPoint: () => ({ workArea: { x: -900, y: 0, width: 900, height: 700 } }),
-      getCursorScreenPoint: () => state.cursor
-    },
+      getDisplayMatching: rect => rect.x < 0 ? state.screen.getDisplayNearestPoint() : state.screen.getPrimaryDisplay(),
+      getCursorScreenPoint: () => ({ ...state.cursor })
+    }),
     dialog: {
       showOpenDialog: async () => state.files,
       showMessageBox: async (_, message) => state.warnings.push(message)
     }
   }
+  state.screen = electron.screen
   const modules = {
     './examples/calico.json': require('../examples/calico.json'),
     './examples/corgi.json': require('../examples/corgi.json'),
@@ -88,11 +97,13 @@ async function shell(locale = 'en-US') {
   for (const file of ['desktop.cjs', 'preload.cjs']) {
     vm.runInNewContext(readFileSync(path.join(root, file), 'utf8'), {
       __dirname: root, Buffer, require: key => modules[key],
+      setTimeout(fn, ms) { state.timeout = {fn, ms}; return state.timeout },
+      clearTimeout(timer) { if (state.timeout === timer) state.timeout = null },
       setInterval: fn => { state.tick = fn }, clearInterval: () => { state.tick = null }
     }, { filename: file })
   }
   await app.whenReady()
-  state.openMenu = () => { page.emit('context-menu'); return state.menu }
+  state.openMenu = () => { state.menu = null; page.emit('context-menu'); return state.menu }
   state.pets = () => state.openMenu().find(item => item.submenu).submenu
   return state
 }
@@ -109,7 +120,7 @@ test('local, isolated window and a narrow renderer bridge', async () => {
   assert.equal(s.popup().action, 'deny')
   assert.equal(s.check(), false)
   assert.deepEqual(Object.keys(s.petHost).sort(), [
-    'beginDrag', 'endDrag', 'onCharacter', 'onImport', 'onSleep', 'onSpin', 'pointer', 'setCharacter'
+    'beginDrag', 'endDrag', 'endVolt', 'onCharacter', 'onImport', 'onSleep', 'onSpin', 'onVolt', 'pointer', 'setCharacter'
   ])
 })
 
@@ -199,4 +210,105 @@ test('cursor tracking, click-through and dragging to a display with negative X',
   assert.equal(s.ignoring, false)
   s.win.emit('closed')
   assert.equal(s.tick, null)
+})
+
+test('Thunderbolt is a manual command for the built-in Pikachu, with an end-only bridge', async () => {
+  const s = await shell()
+  const host = s.petHost, calls = []
+  host.onVolt((...args) => calls.push(args))
+  const command = () => s.openMenu().find(item => item.id === 'volt')
+  for (const id of ['pet','miso','calico','corgi','lop','lamb','custom']) {
+    host.setCharacter(id, 'Milk Bean', 'Detective Pikachu')
+    assert.equal(command(), undefined)
+  }
+  host.setCharacter('pikachu')
+  const start = command()
+  assert.equal(start.label, 'Thunderbolt · Crack screen (flashes)')
+  host.beginDrag()
+  start.click()
+  host.endDrag()
+  host.setCharacter('lamb')
+  start.click()
+  host.setCharacter('pikachu')
+  assert.deepEqual(calls, [])
+  s.win.setPosition(-850, 70)
+  s.cursor = {x:-750, y:170}
+  const home = s.win.getBounds()
+  start.click()
+  start.click()
+  assert.equal(s.openMenu(), null)
+  assert.equal(s.ignoring, true)
+  assert.deepEqual(s.win.getBounds(), s.screen.getDisplayNearestPoint().workArea)
+  assert.equal(calls.length, 1)
+  assert.equal(calls[0].length, 1)
+  assert.deepEqual({...calls[0][0]}, {x:150, y:170, size:200})
+  const id = s.messages.at(-1)[2]
+  s.page.ipc.emit('end-volt', {senderFrame:{}}, id)
+  assert.equal(s.ignoring, true)
+  host.endVolt()
+  assert.deepEqual(s.win.getBounds(), home)
+  assert.equal(s.ignoring, false)
+  assert.equal(s.timeout, null)
+  assert.equal(calls.length, 1)
+  command().click()
+  s.page.ipc.emit('end-volt', {senderFrame:s.page.mainFrame}, id)
+  assert.equal(s.ignoring, true)
+  host.endVolt()
+  assert.equal(s.ignoring, false)
+})
+
+test('Escape cancels Thunderbolt without quitting, then normal controls work again', async () => {
+  const s = await shell('zh-CN')
+  s.petHost.setCharacter('pikachu')
+  const command = s.openMenu().find(item => item.id === 'volt')
+  assert.equal(command.label, '十万伏特 · 击碎屏幕（含闪光）')
+  const home = s.win.getBounds()
+  let prevented = false
+  const escape = (isAutoRepeat = false) => s.page.emit('before-input-event',
+    {preventDefault: () => { prevented = true }}, {type:'keyDown', key:'Escape', isAutoRepeat})
+  command.click()
+  escape()
+  escape(true)
+  assert.ok(prevented && !s.quit)
+  assert.deepEqual(s.messages.at(-1), ['volt',null])
+  assert.deepEqual(s.win.getBounds(), home)
+  s.petHost.beginDrag()
+  s.cursor = {x:-800, y:300}
+  s.tick()
+  s.petHost.endDrag()
+  assert.deepEqual(s.position, [-900,200])
+  assert.ok(s.openMenu())
+  escape()
+  assert.ok(s.quit)
+})
+
+test('Thunderbolt restores the window on movement, timeout, display and renderer changes', async () => {
+  const s = await shell()
+  const home = s.win.getBounds()
+  for (const cancel of [
+    () => { s.cursor.x += 99; s.tick(); assert.equal(s.ignoring, true); s.cursor.x++; s.tick() },
+    () => s.timeout.fn(),
+    () => s.screen.emit('display-metrics-changed'),
+    () => s.win.emit('unresponsive'),
+    () => s.petHost.setCharacter('pet'),
+    () => s.page.emit('did-start-loading'),
+    () => s.page.emit('render-process-gone')
+  ]) {
+    s.petHost.setCharacter('pikachu')
+    s.openMenu().find(item => item.id === 'volt').click()
+    assert.equal(s.timeout.ms, 7000)
+    cancel()
+    assert.deepEqual(s.win.getBounds(), home)
+    assert.equal(s.ignoring, false)
+    assert.equal(s.timeout, null)
+  }
+  assert.ok(s.reloaded)
+  s.win.setPosition(-850, 70)
+  s.petHost.setCharacter('pikachu')
+  s.openMenu().find(item => item.id === 'volt').click()
+  s.screen.getDisplayMatching = s.screen.getPrimaryDisplay
+  s.screen.emit('display-removed')
+  assert.deepEqual(s.position, [0, 70])
+  s.win.emit('closed')
+  assert.equal(s.screen.listenerCount('display-removed'), 0)
 })

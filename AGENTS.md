@@ -14,14 +14,17 @@ Reply in the user's language. Respect their existing edits. Photos are reference
 
 ## Create a custom pet · 个性化造型
 
-- **For an existing character**, use **Switch pet** on desktop or the name picker in the browser. The seven choices are Milk Bean (default), Detective Pikachu, Lazy Goat, Miso, Helmet, Stanley and Ink. Toast is a separate import example. The studio hides JSON export for the three code models in `pet.js`, `characters/pikachu.js` and `characters/lamb.js`. The Thunderbolt effect is a demo only.
+- **For an existing character**, use **Switch pet** on desktop or the name picker in the browser. The seven choices are Milk Bean (default), Detective Pikachu, Lazy Goat, Miso, Helmet, Stanley and Ink. Toast is a separate import example. The studio hides JSON export for the three code models in `pet.js`, `characters/pikachu.js` and `characters/lamb.js`.
+- **Thunderbolt contains flashes.** Only Detective Pikachu has this action. Explain the [manual controls](docs/start.md#english) and let the user trigger it. Never start it automatically during setup or a walkthrough.
 - **For a profile from photos or a description**, follow the first prompt in the [photo guide](docs/photos.md#copyable-prompt). Return one JSON object the user can import. See the [three photo cases](docs/cases.md) and [example profiles](examples) for ear styles, markings and uncertain views. No source edits are needed.
 - **For a custom 3D model**, edit only [pet.js](pet.js) in the user's copy. Keep the app name Deskling. Choose the first item in the studio selector after editing. The built-in JSON examples and the imported profile use a different renderer input, so editing the original model will not change them. If you cannot edit files, supply the complete `pet.js` in one code block.
 - In either path, keep all photo processing inside the conversation or tools the user chose. Avoid adding dependencies, fetching assets or changing desktop permissions. Do not start a second desktop instance to check a model. Use the local browser preview.
 
 ## 中文速查
 
-内置形象可直接切换，桌面版右键选「切换形象」，网页版点左上角的名字。默认是小奶豆，还可以选大侦探皮卡丘、懒羊羊、Miso、三花猫 Helmet、柯基 Stanley 和垂耳兔 Ink。Toast 另作导入示例。小奶豆、皮卡丘和懒羊羊由代码建模，选中时隐藏「导出 JSON」。「十万伏特」仅作演示。
+内置形象可直接切换，桌面版右键选「切换形象」，网页版点左上角的名字。默认是小奶豆，还可以选大侦探皮卡丘、懒羊羊、Miso、三花猫 Helmet、柯基 Stanley 和垂耳兔 Ink。Toast 另作导入示例。小奶豆、皮卡丘和懒羊羊由代码建模，选中时隐藏「导出 JSON」。
+
+只有大侦探皮卡丘能使用「十万伏特」。特效含闪光，请说明[手动触发和中断方法](docs/start.md#中文)，让用户自己点播。安装或带用户体验时不要自动播放。
 
 用户只需要聊天 AI 生成形象时，按[完整提示词](docs/photos.zh-CN.md#整段提示词)返回纯 JSON。用户需要特殊造型并允许改代码时，只改副本里的 `pet.js`，不要改应用名。刷新后选左上角第一项，导入的 JSON 使用另一套模型。不能写文件的 AI 请输出完整的 `pet.js`。
 
